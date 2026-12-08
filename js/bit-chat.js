@@ -45,14 +45,14 @@
     function guia(rotulo, id, chegada) { return { tipo: "guia", rotulo: rotulo, id: id, chegada: chegada }; }
     const LINK_LINKEDIN = { tipo: "link", rotulo: "Abrir o LinkedIn", href: LINKEDIN };
 
-    const SUGESTOES_PADRAO = ["O que ele faz?", "Ver uma demo", "Com o que ele trabalha?", "Contato"];
+    const SUGESTOES_PADRAO = ["O que ele faz?", "Ver uma demo", "Ele faz sites?", "Contato"];
 
     const INTENCOES = [
         {
             chaves: ["quem e voce", "quem e vc", "seu nome", "bit$", "robo", "voce e$", "vc e$", "como voce funciona"],
             resposta: function () {
                 return {
-                    textos: ["Eu sou o Bit! O Henrique me fez com SVG e JavaScript puro, sem biblioteca nenhuma.", "Pode me arrastar e me jogar pela tela. Eu volto 😄"]
+                    textos: ["Eu sou o Bit! O Henrique me fez com SVG e JavaScript puro, sem biblioteca nenhuma.", "Pode me arrastar e me jogar pela tela. Eu volto."]
                 };
             }
         },
@@ -61,9 +61,9 @@
             resposta: function () {
                 return {
                     textos: [sortear([
-                        "Por que o chatbot foi ao médico? Estava com muitas mensagens não lidas 🤒",
-                        "Eu ia contar uma piada sobre loop infinito… eu ia contar uma piada sobre loop infinito… 🔁",
-                        "Sabe o que o bot disse pro atendente? \"Deixa comigo, eu transbordo se precisar.\" 😎"
+                        "Por que o chatbot foi ao médico? Estava com muitas mensagens não lidas.",
+                        "Eu ia contar uma piada sobre loop infinito... eu ia contar uma piada sobre loop infinito...",
+                        "Sabe o que o bot disse pro atendente? \"Deixa comigo. Se apertar, eu te chamo.\""
                     ])]
                 };
             }
@@ -93,17 +93,29 @@
             chaves: ["whatsapp flow", "flows", "flow$", "formulario", "agendamento", "agendar"],
             resposta: function () {
                 return {
-                    textos: ["WhatsApp Flows são formulários que abrem dentro do próprio WhatsApp. Ele monta a partir do design das telas.", "Tem um agendamento funcionando aqui no site. Quer ver?"],
-                    acoes: [guia("Quero ver", "demo-flow", "Aqui é o agendamento. Testa aí!")]
+                    textos: ["WhatsApp Flows são formulários que abrem dentro do próprio WhatsApp. Ele monta a partir do design das telas.", "Tem uma encomenda de bolo funcionando aqui no site. Quer ver?"],
+                    acoes: [guia("Quero ver", "demo-flow", "Aqui você encomenda um bolo. Testa aí!")]
                 };
             }
         },
         {
-            chaves: ["loja", "pedido", "cpf", "troca", "rastreio"],
+            chaves: ["loja", "confeitaria", "bolo", "fornada", "pedido", "encomenda", "cpf", "sabor"],
             resposta: function () {
                 return {
-                    textos: ["Tem uma loja de exemplo aqui: o bot consulta pedido, valida CPF e passa para um atendente quando precisa."],
-                    acoes: [guia("Me leva lá", "demo-loja", "Essa é a loja. Manda um oi no chat!")]
+                    textos: ["Tem uma confeitaria de exemplo aqui, de bolos caseiros: o bot mostra os sabores, acompanha a encomenda pelo CPF e chama um atendente quando precisa."],
+                    acoes: [guia("Me leva lá", "demo-loja", "Essa é a confeitaria. Manda um oi no chat!")]
+                };
+            }
+        },
+        {
+            chaves: ["comunica", "conversa com cliente", "fala com cliente", "explica", "soft skill", "atendimento ao cliente", "status"],
+            resposta: function () {
+                return {
+                    textos: [
+                        "Comunicação é uma coisa que ele vem treinando de propósito. Em chatbot ela pesa tanto quanto o código.",
+                        "Ele pergunta antes de supor, explica sem jargão e manda o andamento sem ninguém precisar cobrar."
+                    ],
+                    acoes: [guia("Ver como ele conversa", "comunicacao", "Olha só como ele conversa.")]
                 };
             }
         },
@@ -111,29 +123,32 @@
             chaves: ["demo", "testar", "teste", "exemplo", "funcionando", "na pratica"],
             resposta: function () {
                 return {
-                    textos: ["Tem duas aqui no site: uma loja com atendimento no chat e um agendamento feito com WhatsApp Flow. Qual você quer ver?"],
+                    textos: ["Tem duas aqui no site, de uma confeitaria de bolos caseiros: o atendimento no chat e a encomenda feita com WhatsApp Flow. Qual você quer ver?"],
                     acoes: [
-                        guia("A loja", "demo-loja", "Essa é a loja. Manda um oi no chat!"),
-                        guia("O Flow", "demo-flow", "Aqui é o agendamento. Testa aí!")
+                        guia("O atendimento", "demo-loja", "Essa é a confeitaria. Manda um oi no chat!"),
+                        guia("A encomenda", "demo-flow", "Aqui você encomenda um bolo. Testa aí!")
                     ]
                 };
             }
         },
         {
-            chaves: ["automa", "terminal", "powershell", "script", "publicar", "migra", "print"],
+            chaves: ["processo", "como ele faz", "como funciona", "etapa", "passo a passo"],
             resposta: function () {
                 return {
-                    textos: ["Ele automatiza o trabalho repetitivo: publicar fluxo, gerar Flow a partir do design, migrar bot para o padrão novo e tirar prints de evidência.", "Tem um terminal mostrando isso aqui embaixo."],
-                    acoes: [guia("Me mostra", "automacao", "Escolhe uma tarefa e vê rodar!")]
+                    textos: ["Ele escuta primeiro, desenha o caminho, monta na Blip, liga nos sistemas, combina a hora de chamar uma pessoa e depois mede. Eu mostro montando bloco por bloco."],
+                    acoes: [guia("Me mostra", "nasce", "Rola devagar que eu monto.")]
                 };
             }
         },
         {
-            chaves: ["site", "portfolio", "projeto", "front", "web$", "landing"],
+            chaves: ["site", "portfolio", "projeto", "front", "web$", "landing", "pagina", "minha empresa", "meu negocio"],
             resposta: function () {
                 return {
-                    textos: ["Faz site também! Esse aqui é dele, e tem mais dois na parte de projetos."],
-                    acoes: [guia("Ver projetos", "projetos", "Olha esses dois!")]
+                    textos: [
+                        "Faz sim! Ele faz sites para empresas: apresentação, cardápio, agendamento, contato direto no WhatsApp.",
+                        "Esse site aqui é dele, e tem mais dois na parte de projetos. Se você precisa de um, é só chamar no LinkedIn."
+                    ],
+                    acoes: [guia("Ver projetos", "projetos", "Olha esses dois!"), LINK_LINKEDIN]
                 };
             }
         },
@@ -167,19 +182,19 @@
         {
             chaves: ["obrigad", "brigad", "valeu", "vlw", "show$", "top$", "massa", "legal", "incrivel"],
             resposta: function () {
-                return { textos: ["Por nada! Se precisar, é só clicar em mim 🤖"], emocao: "feliz" };
+                return { textos: ["Por nada! Se precisar, é só clicar em mim."], emocao: "feliz" };
             }
         },
         {
             chaves: ["tchau", "ate mais", "ate logo", "flw", "falou", "bye"],
             resposta: function () {
-                return { textos: ["Até mais! 👋"], fechar: true };
+                return { textos: ["Até mais!"], fechar: true };
             }
         },
         {
             chaves: ["oi$", "ola$", "oie", "eai", "e ai", "bom dia", "boa tarde", "boa noite", "opa$", "salve", "hey", "hello"],
             resposta: function () {
-                return { textos: ["Oi! 👋 Quer saber o que o Henrique faz, ver uma demo ou pegar o contato?"] };
+                return { textos: ["Oi! Quer saber o que o Henrique faz, ver uma demo ou pegar o contato?"] };
             }
         }
     ];
@@ -187,10 +202,11 @@
     // pedidos diretos de guia: "me leva até a loja", "mostra os projetos"
     const VERBOS_GUIA = ["leva", "me leva", "mostra", "quero ver", "ir para", "ir pra", "vai para", "vai pra", "abre", "abrir"];
     const DESTINOS = [
-        { chaves: ["loja"], id: "demo-loja", chegada: "Essa é a loja. Manda um oi no chat!" },
-        { chaves: ["flow", "agendamento"], id: "demo-flow", chegada: "Aqui é o agendamento. Testa aí!" },
+        { chaves: ["loja", "confeitaria", "atendimento"], id: "demo-loja", chegada: "Essa é a confeitaria. Manda um oi no chat!" },
+        { chaves: ["flow", "encomenda", "bolo"], id: "demo-flow", chegada: "Aqui você encomenda um bolo. Testa aí!" },
         { chaves: ["demo"], id: "demos", chegada: "As demos estão aqui!" },
-        { chaves: ["automa", "terminal"], id: "automacao", chegada: "Escolhe uma tarefa e vê rodar!" },
+        { chaves: ["processo", "nasce"], id: "nasce", chegada: "Rola devagar que eu monto." },
+        { chaves: ["comunica", "conversa"], id: "comunicacao", chegada: "Olha só como ele conversa." },
         { chaves: ["projeto", "site"], id: "projetos", chegada: "Olha esses dois!" },
         { chaves: ["sobre", "perfil"], id: "sobre", chegada: "Esse é o perfil dele." },
         { chaves: ["contato", "linkedin"], id: "contato", chegada: "É por aqui!" },
@@ -224,7 +240,7 @@
         if (melhor) return melhor.resposta();
 
         return {
-            textos: ["Hmm, essa eu não sei responder 😅", "Mas posso te contar o que ele faz, te levar até uma demo ou passar o contato."],
+            textos: ["Hmm, essa eu não sei responder.", "Mas posso te contar o que ele faz, te levar até uma demo ou passar o contato."],
             emocao: "susto"
         };
     }
@@ -362,7 +378,7 @@
         if (!comecou) {
             comecou = true;
             responder({
-                textos: ["Oi! Eu sou o Bit, o robô do Henrique 👋", "Posso te contar o que ele faz, te levar até uma demo ou passar o contato. É só perguntar!"]
+                textos: ["Oi! Eu sou o Bit, o robô do Henrique.", "Posso te contar o que ele faz, te levar até uma demo ou passar o contato. É só perguntar!"]
             });
         }
         // no celular, focar o campo abriria o teclado por cima de tudo

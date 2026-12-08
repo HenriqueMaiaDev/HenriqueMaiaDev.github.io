@@ -111,6 +111,7 @@
         fala.textContent = texto;
         fala.classList.add("mostrar");
         falarBoca(Math.min(1600, 300 + texto.length * 45));
+        if (window.Som) window.Som.tocar("fala", texto.length);
         clearTimeout(timerFala);
         timerFala = setTimeout(function () { fala.classList.remove("mostrar"); }, ms || 2800);
     }
@@ -163,6 +164,8 @@
     let chatAberto = false;
     let guiando = null;       // { desde, chegada, parado, alvo }
     let seguidor = null;      // função que devolve {x, y, s} quando outra parte do site quer o robô
+    let condutor = null;      // função(t) que devolve a posição exata (transição entre seções)
+    let calmaAte = 0;         // depois de um pulo de página, ignora a "velocidade" por um instante
     let arrastando = false;
     let lancadoAte = 0;       // depois de jogado, a mola fica frouxa um tempo
     let ultimaAtividade = agora();
@@ -173,7 +176,7 @@
     const fuga = { x: 0, y: 0 };
 
     function conferirEstacao() {
-        if (!liberado || guiando || chatAberto || agora() < prioridadeAte) return;
+        if (!liberado || guiando || chatAberto || condutor || agora() < prioridadeAte) return;
         const i = estacaoNaTela();
         if (i === estacaoAtual) return;
         estacaoAtual = i;
@@ -314,6 +317,7 @@
         emocao("feliz", 2200);
         pular();
         soltarConfete(x, y - 20 * s, comMouse ? 70 : 40);
+        if (window.Som) window.Som.tocar("festa");
         if (texto) falar(texto, 2600, true);
     }
 
@@ -463,6 +467,9 @@
         const passo = window.scrollY - anterior;
         anterior = window.scrollY;
         velocidade = velocidade * 0.86 + passo * 0.14;
+        // na transição a página pula de uma vez: isso não é rolagem de verdade
+        const conduzido = condutor ? condutor(t) : null;
+        if (conduzido || t < calmaAte) velocidade = 0;
 
         // ----- alvo -----
         let tx;
@@ -514,7 +521,14 @@
 
         // ----- física -----
         const lancado = t < lancadoAte;
-        if (arrastando) {
+        if (conduzido) {
+            // trajetória exata (transição entre seções): sem mola
+            vx = conduzido.x - x;
+            vy = conduzido.y - y;
+            x = conduzido.x;
+            y = conduzido.y;
+            ts = conduzido.s;
+        } else if (arrastando) {
             vx = ponteiro.x - x;
             vy = ponteiro.y - y;
             x = ponteiro.x;
@@ -540,11 +554,12 @@
                 if (y > vh - r) { y = vh - r; vy = -Math.abs(vy) * 0.6; }
             }
         }
-        s += (ts - s) * (semMovimento ? 1 : 0.085);
+        s += (ts - s) * (semMovimento ? 1 : (conduzido ? 0.2 : 0.085));
 
         // ----- inclinação e propulsor -----
         let alvoGiro;
         if (semMovimento) alvoGiro = 0;
+        else if (conduzido) alvoGiro = limitar(vx * 0.5, -32, 32);
         else if (arrastando || lancado) alvoGiro = limitar(vx * 1.1, -40, 40);
         else alvoGiro = limitar(-velocidade * 0.9, -16, 16) + limitar(vx * 0.8, -12, 12);
         giro += (alvoGiro - giro) * 0.14;
@@ -567,7 +582,7 @@
         } else if (chatAberto) {
             ox = vw < 640 ? -2 : 7;
             oy = vw < 640 ? 5 : 2;
-        } else if (arrastando || lancado) {
+        } else if (arrastando || lancado || conduzido) {
             ox = limitar(vx * 0.4, -7, 7);
             oy = limitar(vy * 0.4, -5, 5);
         } else if (mouse) {
@@ -592,7 +607,7 @@
             }
         }
         // dorme depois de 20 s sem ninguém mexer
-        if (liberado && !chatAberto && !arrastando && !guiando && emocaoAtual !== "dormindo" &&
+        if (liberado && !chatAberto && !arrastando && !guiando && !conduzido && emocaoAtual !== "dormindo" &&
             t - ultimaAtividade > 20000) {
             emocao("dormindo");
             calar();
@@ -658,6 +673,19 @@
         pegar: pegar,
         feixe: feixe,
         seguir: function (fn) { seguidor = typeof fn === "function" ? fn : null; },
+        conduzir: function (fn) {
+            if (typeof fn === "function") {
+                condutor = fn;
+                calar();
+                emocao(null);
+                ultimaAtividade = agora();
+            } else {
+                condutor = null;
+                calmaAte = agora() + 400;
+                anterior = window.scrollY;
+                estacaoAtual = -1; // fala a seção onde chegou
+            }
+        },
         posicao: function () { return { x: x, y: y, s: s }; },
         topo: function () { return posicoes().topo; },
         dormindo: function () { return emocaoAtual === "dormindo"; }

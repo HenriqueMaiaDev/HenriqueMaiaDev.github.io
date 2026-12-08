@@ -699,59 +699,201 @@ main { max-width: var(--largura); margin: 0 auto; padding: 0 24px; }
 }
 @keyframes carimbo { from { transform: scale(1.4) rotate(-6deg); opacity: 0; } }
 
-/* ---------- automação: terminal ---------- */
-.terminal {
-    background: #0e0e0e;
+/* ---------- comunicação: conversa de exemplo ---------- */
+.comunica { position: relative; margin-top: 140px; }
+.comunica-presa { height: calc(100vh + var(--passos, 9) * 34vh); }
+.comunica-palco {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 470px);
+    gap: 64px;
+    align-items: center;
+}
+.comunica-presa .comunica-palco {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    padding: calc(var(--topo-h, 62px) + 20px) 0 30px;
+}
+.comunica-texto h2 { margin-bottom: 4px; }
+.comunica-aviso { margin: 22px 0 0; font: 500 13px var(--mono); color: var(--texto-3); }
+.comunica-resultado {
+    margin: 34px 0 0;
+    padding-left: 18px;
+    border-left: 2px solid var(--rosa);
+    font-family: var(--titulo);
+    font-weight: 700;
+    font-size: clamp(22px, 2.2vw, 28px);
+    font-stretch: 86%;
+    line-height: 1.25;
+    letter-spacing: -0.015em;
+    color: var(--branco);
+    opacity: 0.14;
+    transform: translateY(10px);
+    transition: opacity .6s, transform .6s var(--mola);
+}
+.comunica-resultado.vis { opacity: 1; transform: none; }
+
+.comunica-janela {
+    display: flex;
+    flex-direction: column;
+    height: min(640px, calc(100vh - var(--topo-h, 62px) - 70px));
+    background: #101010;
     border: 1px solid var(--linha);
-    border-radius: 22px;
+    border-radius: 26px;
     overflow: hidden;
     box-shadow: 0 50px 100px -50px rgba(0, 0, 0, 0.9);
 }
-.terminal-barra {
+.comunica:not(.comunica-presa) .comunica-janela { height: auto; }
+.comunica-topo {
     display: flex;
     align-items: center;
-    gap: 7px;
-    padding: 13px 18px;
-    border-bottom: 1px solid #1c1c1c;
+    gap: 12px;
+    padding: 14px 18px;
+    border-bottom: 1px solid var(--linha);
 }
-.terminal-barra span { width: 10px; height: 10px; border-radius: 50%; background: #2c2c2c; }
-.terminal-barra p { margin: 0 0 0 auto; font: 12px var(--mono); color: #5e5e5e; }
+.comunica-topo .cel-avatar { background: var(--grafite-2); color: var(--branco); }
+.comunica-topo strong { display: block; font: 700 15px var(--titulo); }
+.comunica-topo small { font-size: 12.5px; color: var(--texto-3); }
 
-.terminal-tarefas {
+.comunica-conversa {
+    flex: 1;
     display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    padding: 18px;
-    border-bottom: 1px solid #1c1c1c;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 10px;
+    margin: 0;
+    padding: 18px 16px 22px;
+    list-style: none;
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(transparent, #000 14%);
+    mask-image: linear-gradient(transparent, #000 14%);
 }
-.terminal-tarefas button {
-    background: #161616;
-    border: 1px solid #2a2a2a;
-    color: #e5e5e5;
+.comunica:not(.comunica-presa) .comunica-conversa { -webkit-mask-image: none; mask-image: none; }
+.cm {
+    position: relative;
+    flex: none;
+    max-width: 84%;
+    padding: 10px 14px;
+    border-radius: 18px;
+    font-size: 14.5px;
+    line-height: 1.45;
+}
+.cm-cliente { align-self: flex-start; background: var(--grafite-2); color: var(--branco); border-bottom-left-radius: 6px; }
+.cm-eu { align-self: flex-end; background: var(--branco); color: var(--preto); border-bottom-right-radius: 6px; }
+.cm-eu b { font-weight: 700; }
+/* a atitude por trás de cada resposta, em rosa embaixo do balão */
+.cm-eu[data-atitude] { margin-bottom: 18px; }
+.cm-eu[data-atitude]::after {
+    content: attr(data-atitude);
+    position: absolute;
+    right: 4px;
+    top: calc(100% + 5px);
+    white-space: nowrap;
+    font: 500 11.5px var(--mono);
+    color: var(--rosa);
+}
+.cm-pausa {
+    flex: none;
+    align-self: center;
+    padding: 4px 12px;
+    border: 1px solid var(--linha);
     border-radius: 999px;
-    padding: 10px 18px;
-    font: 500 14.5px var(--sans);
-    cursor: pointer;
-    transition: border-color .2s, color .2s, background .2s;
+    font: 500 11.5px var(--mono);
+    color: var(--texto-3);
 }
-.terminal-tarefas button:hover { border-color: #555; }
-.terminal-tarefas button[aria-pressed="true"] { border-color: var(--rosa); color: var(--rosa); background: rgba(255, 143, 166, 0.06); }
+.cm-digitando { display: flex; gap: 4px; padding: 14px; }
+.cm-digitando i {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--texto-3);
+    animation: pontinho 1s infinite;
+}
+.cm-digitando i:nth-child(2) { animation-delay: .15s; }
+.cm-digitando i:nth-child(3) { animation-delay: .3s; }
 
-.terminal-tela {
-    min-height: 320px;
-    padding: 22px 24px 28px;
-    font-family: var(--mono);
-    font-size: 13.5px;
-    line-height: 1.85;
-    color: #bdbdbd;
+/* computador: a mensagem só existe quando chega */
+.comunica-presa .cm:not(.vis):not(.cm-digitando),
+.comunica-presa .cm-pausa:not(.vis) { display: none; }
+.comunica-presa .vis { animation: msg-entra .45s var(--mola) both; }
+/* celular: aparece quando entra na tela */
+.comunica:not(.comunica-presa) .cm,
+.comunica:not(.comunica-presa) .cm-pausa { transition: opacity .5s, transform .6s var(--mola); }
+.comunica:not(.comunica-presa) .cm:not(.vis),
+.comunica:not(.comunica-presa) .cm-pausa:not(.vis) { opacity: 0; transform: translateY(14px); }
+
+@media (max-width: 899px) {
+    .comunica-palco { grid-template-columns: 1fr; gap: 36px; }
 }
-.t-linha { animation: entrar .2s ease-out; white-space: pre-wrap; }
-.t-cmd { color: var(--branco); }
-.t-cmd::before { content: "> "; color: var(--rosa); }
-.t-ok { color: var(--branco); }
-.t-ok::before { content: "✓ "; color: var(--rosa); }
-.t-fraco { color: #6b6b6b; }
-.t-desc { font-family: var(--sans); font-size: 15px; color: var(--texto-2); margin-bottom: 14px; }
+
+/* ---------- transição: cortina puxada pelo Bit ---------- */
+.cortina {
+    position: fixed;
+    inset: 0;
+    z-index: 13;
+    display: grid;
+    place-items: center;
+    visibility: hidden;
+    pointer-events: none;
+    background-color: #0b0b0b;
+    background-image: radial-gradient(circle, rgba(255, 255, 255, 0.07) 1.1px, transparent 1.6px);
+    background-size: 26px 26px;
+    clip-path: inset(0 0 0 100%);
+}
+.cortina.ativa { visibility: visible; }
+.cortina-rotulo {
+    font-family: var(--titulo);
+    font-weight: 800;
+    font-size: clamp(56px, 11vw, 180px);
+    font-stretch: 84%;
+    line-height: 1;
+    letter-spacing: -0.04em;
+    color: var(--branco);
+    opacity: 0;
+}
+.cortina-rotulo::after { content: "."; color: var(--rosa); }
+.cortina-borda {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 3px;
+    background: var(--rosa);
+    box-shadow: 0 0 24px 4px rgba(255, 143, 166, 0.55);
+}
+
+/* ---------- botão de som no topo ---------- */
+.som {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    border: 1px solid var(--linha-forte);
+    border-radius: 50%;
+    background: transparent;
+    color: var(--texto-2);
+    cursor: pointer;
+    transition: color .15s, border-color .15s;
+}
+.som:hover { color: var(--branco); border-color: var(--branco); }
+.som:focus-visible { outline: 2px solid var(--rosa); outline-offset: 3px; }
+.som .som-onda { display: none; }
+.som[aria-pressed="true"] { color: var(--rosa); border-color: var(--rosa); }
+.som[aria-pressed="true"] .som-onda { display: block; }
+.som[aria-pressed="true"] .som-mudo { display: none; }
+
+/* ---------- projetos: chamada para sites de empresas ---------- */
+.projetos-cabeca {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+    flex-wrap: wrap;
+}
+.projetos-cabeca .secao-texto { color: var(--tinta-2); max-width: 560px; }
+.botao-escuro { background: var(--tinta); color: var(--papel); border-color: var(--tinta); }
+.botao-escuro:hover { background: var(--rosa); border-color: var(--rosa); color: var(--tinta); }
 
 /* ---------- projetos (folha branca) ---------- */
 .projetos { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }

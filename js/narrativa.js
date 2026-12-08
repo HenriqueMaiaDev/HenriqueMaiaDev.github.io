@@ -195,7 +195,7 @@
             const b = robo();
             if (b) {
                 b.emocao("susto", 900);
-                b.falar("Ei, eu ouvi isso 😅", 2600, true);
+                b.falar("Ei, eu ouvi isso!", 2600, true);
             }
         }
         if (p < 0.3) ouviu = false;
@@ -213,7 +213,7 @@
     const blocos = passos.map(function (p) { return p.querySelector(".bloco"); }).filter(Boolean);
     const N = blocos.length;
     const finalTexto = passos[N] ? passos[N].querySelector(".passo-texto") : null;
-    const FALAS = [null, "Agora o mapa!", "Bloco por bloco…", "Plugando na API!", "Sem loop: chama gente!", "No ar! 🚀"];
+    const FALAS = [null, "Agora o mapa!", "Bloco por bloco...", "Plugando na API!", "Sem loop: chama gente!", "No ar!"];
 
     let conexoes = [];
     let centros = [];
@@ -350,11 +350,12 @@
                 if (novo === N) {
                     if (!comemorou) {
                         comemorou = true;
-                        b.comemorar("Bot pronto! 🎉");
+                        b.comemorar("Bot pronto!");
                     }
                 } else if (novo > anterior) {
                     if (FALAS[novo]) b.falar(FALAS[novo], 2000);
                     if (vw >= 760) b.pegar(1200);
+                    if (window.Som) window.Som.tocar("bloco");
                 }
             }
         }

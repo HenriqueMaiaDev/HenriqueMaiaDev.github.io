@@ -1,5 +1,5 @@
 // =========================================================
-// Demo 1: bot de atendimento da "Loja Modelo" (fictícia)
+// Demo 1: bot de atendimento da "Fornada Bolos Caseiros" (fictícia)
 // Mostra a conversa, o mapa do fluxo e um log do que acontece por trás.
 // =========================================================
 (function () {
@@ -23,11 +23,11 @@
         entender:   { rotulo: "Entender texto", col: 1, y: 175 },
         naoEntendi: { rotulo: "Não entendi",    col: 1, y: 255 },
         pedirCpf:   { rotulo: "Pedir CPF",      col: 2, y: 35 },
-        troca:      { rotulo: "Troca",          col: 2, y: 135 },
+        sabores:    { rotulo: "Sabores",        col: 2, y: 135 },
         atendente:  { rotulo: "Atendente",      col: 2, y: 255 },
-        apiPedidos: { rotulo: "API pedidos",    col: 3, y: 35 },
+        apiPedidos: { rotulo: "API encomendas", col: 3, y: 35 },
         status:     { rotulo: "Status",         col: 3, y: 95 },
-        protocolo:  { rotulo: "Protocolo",      col: 3, y: 155 },
+        protocolo:  { rotulo: "Encomendar",     col: 3, y: 155 },
         maisAlgo:   { rotulo: "Algo mais?",     col: 4, y: 95 },
         avaliacao:  { rotulo: "Avaliação",      col: 4, y: 175 },
         fim:        { rotulo: "Fim",            col: 4, y: 255 }
@@ -36,10 +36,10 @@
     const ARESTAS = [
         ["inicio", "menu"], ["menu", "entender"], ["entender", "naoEntendi"],
         ["naoEntendi", "menu"], ["naoEntendi", "atendente"],
-        ["menu", "pedirCpf"], ["menu", "troca"], ["menu", "atendente"],
-        ["entender", "pedirCpf"], ["entender", "troca"], ["entender", "atendente"],
+        ["menu", "pedirCpf"], ["menu", "sabores"], ["menu", "atendente"],
+        ["entender", "pedirCpf"], ["entender", "sabores"], ["entender", "atendente"],
         ["pedirCpf", "apiPedidos"], ["apiPedidos", "status"], ["status", "maisAlgo"],
-        ["troca", "protocolo"], ["protocolo", "maisAlgo"],
+        ["sabores", "protocolo"], ["protocolo", "maisAlgo"],
         ["maisAlgo", "menu"], ["maisAlgo", "avaliacao"], ["avaliacao", "fim"], ["atendente", "fim"]
     ];
 
@@ -308,8 +308,8 @@
 
     // ---------- intenção (bem simples, por palavra-chave) ----------
     const INTENCOES = [
-        { nome: "CONSULTAR_PEDIDO", palavras: ["pedido", "entrega", "rastre", "chegou", "chega", "cade", "compra", "status", "encomenda"] },
-        { nome: "TROCAR_PRODUTO",   palavras: ["troca", "trocar", "devolv", "devoluc", "defeito", "tamanho", "quebrad"] },
+        { nome: "CONSULTAR_PEDIDO", palavras: ["pedido", "entrega", "chegou", "chega", "cade", "status", "acompanhar", "minha encomenda", "meu bolo"] },
+        { nome: "VER_SABORES",      palavras: ["sabor", "cardapio", "preco", "valor", "quanto", "milho", "chocolate", "cenoura", "encomendar", "quero um", "comprar"] },
         { nome: "FALAR_ATENDENTE",  palavras: ["atendente", "humano", "pessoa", "alguem", "falar com", "reclama"] },
         { nome: "ENCERRAR",         palavras: ["tchau", "obrigad", "valeu", "so isso", "encerrar"] },
         { nome: "SAUDACAO",         palavras: ["oi", "ola", "bom dia", "boa tarde", "boa noite", "menu", "inicio", "opcoes"] }
@@ -338,9 +338,15 @@
     }
 
     // ---------- passos do fluxo ----------
+    const SABORES = {
+        milho: { nome: "Milho com queijo", preco: "R$ 42,00" },
+        chocolate: { nome: "Chocolate", preco: "R$ 48,00" },
+        cenoura: { nome: "Cenoura com cobertura de chocolate", preco: "R$ 45,00" }
+    };
+
     async function inicio() {
         irPara("inicio");
-        await bot("Oi! Eu sou a Lia, assistente virtual da *Loja Modelo* 👋", 700);
+        await bot("Oi! Eu sou a Lia, assistente virtual da *Fornada Bolos Caseiros*.", 700);
         await menu(true);
     }
 
@@ -352,8 +358,8 @@
             ? "Como posso te ajudar? Escolha uma opção ou escreva do seu jeito."
             : "Certo! Em que mais posso ajudar?");
         botoes([
-            { id: "consultar_pedido", titulo: "Consultar pedido", acao: pedirCpf },
-            { id: "trocar_produto", titulo: "Trocar produto", acao: troca },
+            { id: "ver_sabores", titulo: "Ver sabores", acao: sabores },
+            { id: "acompanhar_encomenda", titulo: "Acompanhar encomenda", acao: pedirCpf },
             { id: "falar_atendente", titulo: "Falar com atendente", acao: function () { return atendente("pedido do cliente"); } }
         ]);
     }
@@ -362,7 +368,7 @@
         irPara("pedirCpf");
         estado.etapa = "cpf";
         estado.tentativasCpf = 0;
-        await bot("Para achar seus pedidos, me manda o *CPF* do titular da compra. Pode ser só os números.");
+        await bot("Para achar sua encomenda, me manda o *CPF* de quem encomendou. Pode ser só os números.");
         sugerir([{ titulo: "usar CPF de exemplo", texto: gerarCpf }]);
     }
 
@@ -381,11 +387,11 @@
 
             if (estado.tentativasCpf >= 3) {
                 sugerir([]);
-                await bot("Não consegui validar o CPF. Vou te passar para alguém do time, tá?");
+                await bot("Não consegui validar o CPF. Vou te passar para alguém da equipe, tá?");
                 await atendente("cpf inválido 3x");
                 return;
             }
-            avisarRobo({ fala: "Ops, CPF errado!", emocao: "susto", ms: 900 });
+            avisarRobo({ fala: "Opa, CPF errado!", emocao: "susto", ms: 900 });
             await bot("Hmm, esse CPF não parece válido. Confere e me manda de novo?");
             return;
         }
@@ -398,62 +404,71 @@
     async function consultarPedidos(cpf) {
         irPara("apiPedidos");
         estado.etapa = "aguardando";
-        registrar("api", "GET /v1/pedidos?cpf=" + mascararCpf(cpf), "api");
+        registrar("api", "GET /v1/encomendas?cpf=" + mascararCpf(cpf), "api");
 
-        const digitando = bot("Achei 2 pedidos no seu CPF:\n\n" +
-            "*10482* · Fone Bluetooth · R$ 189,90\n" +
-            "*10517* · Garrafa térmica 1L · R$ 79,90\n\n" +
+        const digitando = bot("Achei 2 encomendas no seu CPF:\n\n" +
+            "*2041* · Bolo de chocolate · R$ 48,00\n" +
+            "*2056* · Bolo de cenoura com cobertura de chocolate · R$ 45,00\n\n" +
             "Qual você quer acompanhar?", 1400);
         await esperar(900);
-        registrar("resposta", "200 OK · 2 pedidos · " + (240 + Math.floor(Math.random() * 160)) + " ms", "api");
+        registrar("resposta", "200 OK · 2 encomendas · " + (240 + Math.floor(Math.random() * 160)) + " ms", "api");
         await digitando;
 
         estado.etapa = "escolherPedido";
         botoes([
-            { id: "pedido_10482", titulo: "Pedido 10482", acao: function () { return mostrarPedido("10482"); } },
-            { id: "pedido_10517", titulo: "Pedido 10517", acao: function () { return mostrarPedido("10517"); } }
+            { id: "encomenda_2041", titulo: "Encomenda 2041", acao: function () { return mostrarPedido("2041"); } },
+            { id: "encomenda_2056", titulo: "Encomenda 2056", acao: function () { return mostrarPedido("2056"); } }
         ]);
     }
 
     async function mostrarPedido(numero) {
         irPara("status");
-        registrar("variável", "pedido = " + numero);
+        registrar("variável", "encomenda = " + numero);
 
-        if (numero === "10482") {
-            await bot("📦 *Pedido 10482* · Fone Bluetooth\n\n" +
-                "✅ Pagamento aprovado · " + data(-3) + "\n" +
-                "✅ Separado no estoque · " + data(-2) + "\n" +
-                "🚚 Saiu para entrega · hoje\n\n" +
-                "Previsão: chega *hoje até as 18h*.", 1200);
+        if (numero === "2041") {
+            await bot("*Encomenda 2041* · Bolo de chocolate\n\n" +
+                "✓ Pagamento aprovado · " + data(-1) + "\n" +
+                "✓ Saiu do forno · hoje, 10h\n" +
+                "✓ Saiu para entrega · hoje\n\n" +
+                "Previsão: chega *hoje até as 17h*.", 1200);
         } else {
-            await bot("🧾 *Pedido 10517* · Garrafa térmica 1L\n\n" +
-                "⏳ Aguardando pagamento do boleto\n" +
-                "Vencimento: " + data(2) + "\n\n" +
-                "Assim que o pagamento compensar, eu te aviso por aqui.", 1200);
+            await bot("*Encomenda 2056* · Bolo de cenoura com cobertura de chocolate\n\n" +
+                "Aguardando o pagamento do Pix.\n\n" +
+                "Assim que o pagamento cair, o bolo vai para o forno e fica pronto em até 1 dia.", 1200);
         }
-        registrar("tracking", "consulta_pedido · status = " + (numero === "10482" ? "em_rota" : "aguardando_pagamento"));
+        registrar("tracking", "acompanhar_encomenda · status = " + (numero === "2041" ? "em_rota" : "aguardando_pagamento"));
         await maisAlgo();
     }
 
-    async function troca() {
-        irPara("troca");
-        estado.etapa = "troca";
-        await bot("Você tem até *30 dias* depois da entrega para trocar. Quer abrir a solicitação agora?");
+    async function sabores() {
+        irPara("sabores");
+        estado.etapa = "sabores";
+        await bot("Nossos bolos são feitos no dia, com receita caseira. Bolo inteiro, serve umas 12 fatias:\n\n" +
+            "*Milho com queijo* · " + SABORES.milho.preco + "\n" +
+            "*Chocolate* · " + SABORES.chocolate.preco + "\n" +
+            "*Cenoura com cobertura de chocolate* · " + SABORES.cenoura.preco + "\n\n" +
+            "Quer encomendar algum?", 1200);
+        registrar("tracking", "ver_sabores");
         botoes([
-            { id: "abrir_troca", titulo: "Abrir solicitação", acao: abrirTroca },
-            { id: "voltar_menu", titulo: "Voltar ao menu", acao: function () { return menu(false); } }
+            { id: "sabor_milho", titulo: "Milho com queijo", acao: function () { return encomendar("milho"); } },
+            { id: "sabor_chocolate", titulo: "Chocolate", acao: function () { return encomendar("chocolate"); } },
+            { id: "sabor_cenoura", titulo: "Cenoura com cobertura", acao: function () { return encomendar("cenoura"); } }
         ]);
     }
 
-    async function abrirTroca() {
+    async function encomendar(chave) {
         irPara("protocolo");
-        const protocolo = "TRC-" + (40000 + Math.floor(Math.random() * 9999));
-        registrar("api", 'POST /v1/trocas {"canal":"whatsapp"}', "api");
-        const digitando = bot("Pronto! Abri sua solicitação.\nProtocolo: *" + protocolo + "*\n\n" +
-            "A etiqueta para envio chega no seu e-mail em até 1 dia útil.", 1300);
+        const sabor = SABORES[chave];
+        const numero = String(2100 + Math.floor(Math.random() * 800));
+        registrar("variável", "sabor = " + chave);
+        registrar("api", 'POST /v1/encomendas {"sabor":"' + chave + '","canal":"whatsapp"}', "api");
+        const digitando = bot("Anotado! Encomenda *" + numero + "*:\n" +
+            "Bolo de " + sabor.nome.toLowerCase() + " · " + sabor.preco + "\n\n" +
+            "Fica pronto amanhã a partir das 10h. Te mando a chave Pix por aqui.", 1300);
         await esperar(800);
-        registrar("resposta", "201 Created · protocolo " + protocolo, "api");
+        registrar("resposta", "201 Created · encomenda " + numero, "api");
         await digitando;
+        avisarRobo({ fala: "Hmm, bolo de " + (chave === "milho" ? "milho" : chave) + "...", emocao: "feliz", ms: 1400 });
         await maisAlgo();
     }
 
@@ -472,21 +487,21 @@
         estado.etapa = "avaliacao";
         await bot("Que bom que pude ajudar! Como foi o atendimento?", 800);
         botoes([
-            { id: "otimo", titulo: "😍 Ótimo", acao: function () { return fim("otimo"); } },
-            { id: "bom", titulo: "🙂 Bom", acao: function () { return fim("bom"); } },
-            { id: "ruim", titulo: "😕 Ruim", acao: function () { return fim("ruim"); } }
+            { id: "otimo", titulo: "Ótimo", acao: function () { return fim("otimo"); } },
+            { id: "bom", titulo: "Bom", acao: function () { return fim("bom"); } },
+            { id: "ruim", titulo: "Ruim", acao: function () { return fim("ruim"); } }
         ]);
     }
 
     async function fim(nota) {
         registrar("tracking", "avaliacao = " + nota);
-        if (nota === "otimo") avisarRobo({ comemorar: true, fala: "Nota máxima! 🎉" });
-        else if (nota === "ruim") avisarRobo({ fala: "Poxa… anotado.", ms: 1400 });
+        if (nota === "otimo") avisarRobo({ comemorar: true, fala: "Nota máxima!" });
+        else if (nota === "ruim") avisarRobo({ fala: "Poxa... anotado.", ms: 1400 });
         irPara("fim");
         estado.etapa = "fim";
         await bot(nota === "ruim"
-            ? "Poxa, obrigada por avisar. Vou repassar para o time melhorar. Até a próxima!"
-            : "Obrigada! Até a próxima 👋", 900);
+            ? "Poxa, obrigada por avisar. Vou repassar para a equipe melhorar. Até a próxima!"
+            : "Obrigada! Até a próxima.", 900);
         adicionarMensagem("Conversa encerrada · toque em ↺ para recomeçar", "sistema");
     }
 
@@ -494,9 +509,9 @@
         irPara("atendente");
         estado.etapa = "fim";
         sugerir([]);
-        await bot("Certo! Vou te passar para alguém do nosso time. Já já te respondem por aqui 🙋");
+        await bot("Certo! Vou te passar para alguém da equipe. Já já te respondem por aqui.");
         registrar("transbordo", "fila = atendimento_geral · motivo = " + motivo);
-        avisarRobo({ fala: "Foi pro atendente humano 👋", ms: 1800 });
+        avisarRobo({ fala: "Foi para o atendente humano.", ms: 1800 });
         irPara("fim");
         adicionarMensagem("Conversa transferida para a fila Atendimento geral\n(na demo, termina aqui · ↺ para recomeçar)", "sistema");
     }
@@ -510,7 +525,7 @@
             await atendente("não entendeu 2x");
             return;
         }
-        await bot("Hmm, não entendi muito bem 😅 Pode escolher uma das opções abaixo?");
+        await bot("Hmm, não entendi muito bem. Pode escolher uma das opções abaixo?");
         await menu(false);
     }
 
@@ -529,8 +544,15 @@
         const limpo = semAcento(texto);
 
         if (estado.etapa === "escolherPedido") {
-            if (limpo.includes("10482")) { desativarBotoes(); await mostrarPedido("10482"); return; }
-            if (limpo.includes("10517")) { desativarBotoes(); await mostrarPedido("10517"); return; }
+            if (limpo.includes("2041")) { desativarBotoes(); await mostrarPedido("2041"); return; }
+            if (limpo.includes("2056")) { desativarBotoes(); await mostrarPedido("2056"); return; }
+        }
+
+        // escolhendo o sabor por texto ("quero o de cenoura")
+        if (estado.etapa === "sabores") {
+            if (limpo.includes("cenoura")) { desativarBotoes(); await encomendar("cenoura"); return; }
+            if (limpo.includes("milho") || limpo.includes("queijo")) { desativarBotoes(); await encomendar("milho"); return; }
+            if (limpo.includes("chocolate")) { desativarBotoes(); await encomendar("chocolate"); return; }
         }
 
         if (estado.etapa === "maisAlgo") {
@@ -550,7 +572,7 @@
         registrar("intenção", resultado);
 
         if (resultado.intent === "CONSULTAR_PEDIDO") return pedirCpf();
-        if (resultado.intent === "TROCAR_PRODUTO") return troca();
+        if (resultado.intent === "VER_SABORES") return sabores();
         if (resultado.intent === "FALAR_ATENDENTE") return atendente("pedido do cliente");
         if (resultado.intent === "ENCERRAR") return avaliacao();
         if (resultado.intent === "SAUDACAO") return menu(false);

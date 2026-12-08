@@ -1,5 +1,5 @@
 // =========================================================
-// Demo 2: WhatsApp Flow de agendamento (empresa fictícia)
+// Demo 2: WhatsApp Flow de encomenda de bolo (confeitaria fictícia)
 // As telas são desenhadas a partir do Flow JSON abaixo,
 // com um subconjunto dos componentes da versão 7.1 da Meta.
 // =========================================================
@@ -14,14 +14,14 @@
     const etapas = document.getElementById("etapas");
     const nota = document.getElementById("resumo-nota");
 
-    // ---------- dias disponíveis (próximos 5 dias úteis) ----------
+    // ---------- dias disponíveis (próximos dias, a confeitaria não abre domingo) ----------
     function proximosDiasUteis(qtd) {
         const nomes = ["dom", "seg", "ter", "qua", "qui", "sex", "sáb"];
         const dias = [];
         const d = new Date();
         while (dias.length < qtd) {
             d.setDate(d.getDate() + 1);
-            if (d.getDay() === 0 || d.getDay() === 6) continue;
+            if (d.getDay() === 0) continue;
             const rotulo = String(d.getDate()).padStart(2, "0") + "/" + String(d.getMonth() + 1).padStart(2, "0") + " (" + nomes[d.getDay()] + ")";
             dias.push({ id: rotulo, title: rotulo });
         }
@@ -32,31 +32,31 @@
     const FLOW = {
         version: "7.1",
         routing_model: {
-            SERVICO: ["QUANDO"],
+            SABOR: ["QUANDO"],
             QUANDO: ["CONFIRMA"],
             CONFIRMA: []
         },
         screens: [
             {
-                id: "SERVICO",
-                title: "Agendar visita",
+                id: "SABOR",
+                title: "Encomendar bolo",
                 layout: {
                     type: "SingleColumnLayout",
                     children: [{
                         type: "Form",
                         name: "form",
                         children: [
-                            { type: "TextHeading", text: "Qual serviço você precisa?" },
-                            { type: "TextBody", text: "Assim o técnico já vai com o material certo." },
+                            { type: "TextHeading", text: "Qual sabor vai ser?" },
+                            { type: "TextBody", text: "Feitos no dia, com receita caseira. Bolo inteiro, serve umas 12 fatias." },
                             {
                                 type: "RadioButtonsGroup",
-                                name: "servico",
-                                label: "Serviço",
+                                name: "sabor",
+                                label: "Sabor",
                                 required: true,
                                 "data-source": [
-                                    { id: "Instalação", title: "Instalação", description: "Aparelho novo, até 12.000 BTUs" },
-                                    { id: "Manutenção", title: "Manutenção", description: "Limpeza e revisão completa" },
-                                    { id: "Conserto", title: "Conserto", description: "Não gela, pinga ou faz barulho" }
+                                    { id: "Milho com queijo", title: "Milho com queijo", description: "R$ 42,00" },
+                                    { id: "Chocolate", title: "Chocolate", description: "R$ 48,00" },
+                                    { id: "Cenoura com cobertura de chocolate", title: "Cenoura com cobertura de chocolate", description: "R$ 45,00" }
                                 ]
                             },
                             {
@@ -65,7 +65,7 @@
                                 "on-click-action": {
                                     name: "navigate",
                                     next: { type: "screen", name: "QUANDO" },
-                                    payload: { servico: "${form.servico}" }
+                                    payload: { sabor: "${form.sabor}" }
                                 }
                             }
                         ]
@@ -74,9 +74,9 @@
             },
             {
                 id: "QUANDO",
-                title: "Agendar visita",
+                title: "Encomendar bolo",
                 data: {
-                    servico: { type: "string", __example__: "Instalação" }
+                    sabor: { type: "string", __example__: "Chocolate" }
                 },
                 layout: {
                     type: "SingleColumnLayout",
@@ -84,22 +84,22 @@
                         type: "Form",
                         name: "form",
                         children: [
-                            { type: "TextHeading", text: "Quando fica melhor?" },
+                            { type: "TextHeading", text: "Para quando?" },
                             {
                                 type: "Dropdown",
                                 name: "data",
                                 label: "Dia",
                                 required: true,
-                                "data-source": proximosDiasUteis(5)
+                                "data-source": proximosDiasUteis(6)
                             },
                             {
                                 type: "RadioButtonsGroup",
-                                name: "periodo",
-                                label: "Período",
+                                name: "entrega",
+                                label: "Como você quer receber?",
                                 required: true,
                                 "data-source": [
-                                    { id: "Manhã", title: "Manhã", description: "Das 8h às 12h" },
-                                    { id: "Tarde", title: "Tarde", description: "Das 13h às 18h" }
+                                    { id: "Retirar na loja", title: "Retirar na loja", description: "A partir das 10h" },
+                                    { id: "Entrega em casa", title: "Entrega em casa", description: "Das 13h às 18h, taxa de R$ 8,00" }
                                 ]
                             },
                             {
@@ -108,7 +108,7 @@
                                 label: "Seu nome",
                                 "input-type": "text",
                                 required: true,
-                                "helper-text": "Como o técnico vai te chamar"
+                                "helper-text": "Para a gente achar sua encomenda"
                             },
                             {
                                 type: "Footer",
@@ -117,9 +117,9 @@
                                     name: "navigate",
                                     next: { type: "screen", name: "CONFIRMA" },
                                     payload: {
-                                        servico: "${data.servico}",
+                                        sabor: "${data.sabor}",
                                         data: "${form.data}",
-                                        periodo: "${form.periodo}",
+                                        entrega: "${form.entrega}",
                                         nome: "${form.nome}"
                                     }
                                 }
@@ -134,9 +134,9 @@
                 terminal: true,
                 success: true,
                 data: {
-                    servico: { type: "string", __example__: "Instalação" },
+                    sabor: { type: "string", __example__: "Chocolate" },
                     data: { type: "string", __example__: "10/12 (qui)" },
-                    periodo: { type: "string", __example__: "Manhã" },
+                    entrega: { type: "string", __example__: "Retirar na loja" },
                     nome: { type: "string", __example__: "Ana" }
                 },
                 layout: {
@@ -145,26 +145,26 @@
                         type: "Form",
                         name: "form",
                         children: [
-                            { type: "TextHeading", text: "Confere os dados" },
-                            { type: "TextCaption", text: "Serviço" },
-                            { type: "TextSubheading", text: "${data.servico}" },
-                            { type: "TextCaption", text: "Dia e período" },
+                            { type: "TextHeading", text: "Confere a encomenda" },
+                            { type: "TextCaption", text: "Sabor" },
+                            { type: "TextSubheading", text: "${data.sabor}" },
+                            { type: "TextCaption", text: "Dia e entrega" },
                             { type: "TextSubheading", text: "${data.data}" },
-                            { type: "TextSubheading", text: "${data.periodo}" },
+                            { type: "TextSubheading", text: "${data.entrega}" },
                             { type: "TextCaption", text: "Nome" },
                             { type: "TextSubheading", text: "${data.nome}" },
-                            { type: "OptIn", name: "lembrete", label: "Quero um lembrete no dia anterior" },
+                            { type: "OptIn", name: "aviso", label: "Quero um aviso quando o bolo sair do forno" },
                             {
                                 type: "Footer",
-                                label: "Confirmar agendamento",
+                                label: "Confirmar encomenda",
                                 "on-click-action": {
                                     name: "complete",
                                     payload: {
-                                        servico: "${data.servico}",
+                                        sabor: "${data.sabor}",
                                         data: "${data.data}",
-                                        periodo: "${data.periodo}",
+                                        entrega: "${data.entrega}",
                                         nome: "${data.nome}",
-                                        lembrete: "${form.lembrete}"
+                                        aviso: "${form.aviso}"
                                     }
                                 }
                             }
@@ -207,7 +207,7 @@
     // ---------- desenho das telas ----------
     function abrirFlow() {
         historico = [];
-        mostrarTela("SERVICO", {});
+        mostrarTela("SABOR", {});
         folha.hidden = false;
     }
 
@@ -400,18 +400,18 @@
         tela = null;
         conversa.querySelectorAll(".msg-flow button").forEach(function (b) { b.disabled = true; });
 
-        mensagem("✅ Agendamento enviado", "eu");
+        mensagem("Encomenda enviada", "eu");
         setTimeout(function () {
-            mensagem("Fechado, *" + payload.nome + "*! 🙌\n\n" +
-                "🔧 " + payload.servico + "\n" +
-                "📅 " + payload.data + " · " + payload.periodo + "\n\n" +
-                (payload.lembrete ? "Te mando um lembrete no dia anterior." : "Qualquer coisa, é só chamar por aqui."), "bot");
+            mensagem("Fechado, *" + payload.nome + "*!\n\n" +
+                "Bolo de " + payload.sabor.toLowerCase() + "\n" +
+                payload.data + " · " + payload.entrega + "\n\n" +
+                (payload.aviso ? "Te aviso por aqui quando ele sair do forno." : "Qualquer coisa, é só chamar por aqui."), "bot");
         }, 700);
 
         atualizarPainel();
 
         // o Bit (robô do site) comemora junto
-        window.dispatchEvent(new CustomEvent("robo", { detail: { comemorar: true, fala: "Agendado! 🎉" } }));
+        window.dispatchEvent(new CustomEvent("robo", { detail: { comemorar: true, fala: "Bolo encomendado!" } }));
     }
 
     // ---------- conversa ----------
@@ -434,10 +434,10 @@
         const card = document.createElement("div");
         card.className = "msg-flow";
         const p = document.createElement("p");
-        p.innerHTML = "Oi! Aqui é da <strong>Clima Fácil</strong> ❄️\nAgende a visita técnica em 1 minuto, sem sair do WhatsApp.";
+        p.innerHTML = "Oi! Aqui é da <strong>Fornada Bolos Caseiros</strong>.\nEncomende seu bolo em 1 minuto, sem sair do WhatsApp.";
         const b = document.createElement("button");
         b.type = "button";
-        b.textContent = "📅 Agendar visita";
+        b.textContent = "Encomendar bolo";
         b.addEventListener("click", abrirFlow);
         card.appendChild(p);
         card.appendChild(b);
@@ -448,18 +448,18 @@
 
     // ---------- resumo para o atendimento (sem JSON) ----------
     const CAMPOS = [
-        ["servico", "Serviço"],
+        ["sabor", "Sabor"],
         ["data", "Dia"],
-        ["periodo", "Período"],
+        ["entrega", "Entrega"],
         ["nome", "Nome"],
-        ["lembrete", "Lembrete"]
+        ["aviso", "Aviso"]
     ];
     let anteriores = {};
 
     function valorDoCampo(chave, valores) {
         const v = valores[chave];
-        if (chave === "lembrete") {
-            if (v === true) return "Sim, no dia anterior";
+        if (chave === "aviso") {
+            if (v === true) return "Sim, quando sair do forno";
             if (v === false) return "Não";
             return null;
         }
@@ -495,12 +495,12 @@
         });
 
         if (resposta) {
-            nota.innerHTML = '<span class="selo">✓ Agendamento recebido</span><br>' +
-                "O bot confirmou na hora e o atendimento já recebe tudo organizado, sem perguntar de novo.";
+            nota.innerHTML = '<span class="selo">✓ Encomenda recebida</span><br>' +
+                "O bot confirmou na hora e a cozinha já recebe tudo organizado, sem perguntar de novo.";
         } else if (tela) {
             nota.textContent = "Tela " + (indice + 1) + " de " + FLOW.screens.length + ". O resumo vai se preenchendo enquanto você responde.";
         } else {
-            nota.innerHTML = "Toque em <strong>Agendar visita</strong> no celular para começar.";
+            nota.innerHTML = "Toque em <strong>Encomendar bolo</strong> no celular para começar.";
         }
     }
 

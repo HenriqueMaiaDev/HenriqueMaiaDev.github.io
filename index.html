@@ -156,8 +156,15 @@
         <a href="#sobre">Sobre</a>
         <a href="#nasce">Processo</a>
         <a href="#demos">Demos</a>
-        <a href="#automacao">Automação</a>
+        <a href="#comunicacao">Comunicação</a>
         <a href="#projetos">Projetos</a>
+        <button class="som" id="som" type="button" aria-pressed="false" aria-label="Ligar os sons do site" title="Sons do site">
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+                <path d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z" fill="currentColor"/>
+                <path class="som-onda" d="M15.5 9.2a4 4 0 0 1 0 5.6M18 6.8a7.4 7.4 0 0 1 0 10.4" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+                <path class="som-mudo" d="M16 9.5l5 5M21 9.5l-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+        </button>
         <a class="nav-contato" href="https://www.linkedin.com/in/henriquemaiadev/" target="_blank" rel="noopener">LinkedIn</a>
     </nav>
 </header>
@@ -224,14 +231,14 @@
                         <div class="bloco">
                             <div class="bloco-topo"><span class="bloco-icone">▶</span><strong>Início</strong><small>entrada</small></div>
                             <div class="bloco-corpo">
-                                <p class="b-msg b-cliente" style="--i:0">cadê meu pedido?</p>
+                                <p class="b-msg b-cliente" style="--i:0">cadê meu bolo?</p>
                                 <p class="b-nota" style="--i:1">mensagem que o cliente manda</p>
                             </div>
                         </div>
                         <div class="passo-texto">
                             <span class="passo-num">01</span>
                             <h3>Escutar primeiro</h3>
-                            <p>Antes de qualquer bloco, eu leio o que as pessoas mais perguntam. Quase sempre começa com "cadê meu pedido?".</p>
+                            <p>Antes de qualquer bloco, eu leio o que as pessoas mais perguntam. Numa confeitaria, quase sempre começa com "cadê meu bolo?".</p>
                         </div>
                     </article>
 
@@ -241,8 +248,8 @@
                             <div class="bloco-corpo">
                                 <p class="b-msg" style="--i:0">Como posso te ajudar?</p>
                                 <div class="b-botoes">
-                                    <span style="--i:1">Consultar pedido</span>
-                                    <span style="--i:2">Trocar produto</span>
+                                    <span style="--i:1">Ver sabores</span>
+                                    <span style="--i:2">Acompanhar encomenda</span>
                                     <span style="--i:3">Falar com atendente</span>
                                 </div>
                             </div>
@@ -258,7 +265,7 @@
                         <div class="bloco">
                             <div class="bloco-topo"><span class="bloco-icone">?</span><strong>Pedir CPF</strong><small>pergunta</small></div>
                             <div class="bloco-corpo">
-                                <p class="b-msg" style="--i:0">Me manda o CPF do titular da compra.</p>
+                                <p class="b-msg" style="--i:0">Me manda o CPF de quem fez a encomenda.</p>
                                 <p class="b-espera" style="--i:1"><i></i>aguardando resposta → <b>cpf</b></p>
                             </div>
                         </div>
@@ -271,17 +278,17 @@
 
                     <article class="passo">
                         <div class="bloco">
-                            <div class="bloco-topo"><span class="bloco-icone">{ }</span><strong>Consultar pedido</strong><small>script + API</small></div>
+                            <div class="bloco-topo"><span class="bloco-icone">{ }</span><strong>Consultar encomenda</strong><small>script + API</small></div>
                             <div class="bloco-corpo">
-                                <p class="b-codigo" style="--i:0">validarCpf(cpf) <b>✓</b></p>
-                                <p class="b-codigo" style="--i:1">GET /pedidos <b>200</b></p>
-                                <p class="b-msg" style="--i:2">Seu pedido saiu para entrega 🚚</p>
+                                <p class="b-codigo" style="--i:0">validarCpf(cpf) <b>ok</b></p>
+                                <p class="b-codigo" style="--i:1">GET /encomendas <b>200</b></p>
+                                <p class="b-msg" style="--i:2">Seu bolo saiu para entrega.</p>
                             </div>
                         </div>
                         <div class="passo-texto">
                             <span class="passo-num">04</span>
                             <h3>Ligar nos sistemas</h3>
-                            <p>Um script confere o CPF e pergunta ao sistema da loja onde o pedido está. A resposta chega em segundos.</p>
+                            <p>Um script confere o CPF e pergunta ao sistema da confeitaria onde a encomenda está. A resposta chega em segundos.</p>
                         </div>
                     </article>
 
@@ -290,7 +297,7 @@
                             <div class="bloco-topo"><span class="bloco-icone">↗</span><strong>Atendente</strong><small>transbordo</small></div>
                             <div class="bloco-corpo">
                                 <p class="b-nota" style="--i:0">não entendeu 2 vezes</p>
-                                <p class="b-msg" style="--i:1">Vou te passar para alguém do time 🙋</p>
+                                <p class="b-msg" style="--i:1">Vou te passar para alguém da equipe.</p>
                                 <p class="b-espera" style="--i:2"><i></i>fila → <b>atendimento geral</b></p>
                             </div>
                         </div>
@@ -306,9 +313,9 @@
                             <div class="bloco-topo"><span class="bloco-icone">✓</span><strong>No ar</strong><small>relatório</small></div>
                             <div class="bloco-corpo">
                                 <div class="b-barras">
-                                    <p style="--i:0; --v:0.68"><span>consultar pedido</span><i></i></p>
-                                    <p style="--i:1; --v:0.21"><span>trocar produto</span><i></i></p>
-                                    <p style="--i:2; --v:0.11"><span>atendente</span><i></i></p>
+                                    <p style="--i:0; --v:0.56"><span>ver sabores</span><i></i></p>
+                                    <p style="--i:1; --v:0.32"><span>acompanhar encomenda</span><i></i></p>
+                                    <p style="--i:2; --v:0.12"><span>atendente</span><i></i></p>
                                 </div>
                             </div>
                         </div>
@@ -341,19 +348,19 @@
         <!-- Demo 1: chat -->
         <div class="demo" id="demo-loja" data-camada>
             <div class="demo-info">
-                <h3>Atendimento de uma loja</h3>
+                <h3>Atendimento de uma confeitaria</h3>
                 <p>
-                    Consulte um pedido, peça uma troca ou chame um atendente. Use os botões ou escreva do seu jeito,
-                    como <em>"cadê meu pedido?"</em>. Ao lado, você vê por onde a conversa passa.
+                    Veja os sabores, acompanhe uma encomenda ou chame um atendente. Use os botões ou escreva do seu jeito,
+                    como <em>"cadê meu bolo?"</em>. Ao lado, você vê por onde a conversa passa.
                 </p>
             </div>
 
             <div class="demo-palco">
                 <div class="celular">
                     <div class="cel-topo">
-                        <div class="cel-avatar">LM</div>
+                        <div class="cel-avatar">FB</div>
                         <div>
-                            <strong>Loja Modelo</strong>
+                            <strong>Fornada Bolos Caseiros</strong>
                             <small id="chat-status">online</small>
                         </div>
                         <button class="cel-reiniciar" id="chat-reiniciar" title="Recomeçar a conversa" aria-label="Recomeçar a conversa">↺</button>
@@ -382,19 +389,19 @@
         <!-- Demo 2: WhatsApp Flow -->
         <div class="demo" id="demo-flow" data-camada>
             <div class="demo-info">
-                <h3>Agendamento com WhatsApp Flow</h3>
+                <h3>Encomenda com WhatsApp Flow</h3>
                 <p>
-                    Um formulário que abre dentro do próprio WhatsApp, sem link e sem app. Preencha e veja ao lado
-                    o resumo que chega pronto para o atendimento.
+                    Um formulário que abre dentro do próprio WhatsApp, sem link e sem app. Escolha o bolo e veja ao lado
+                    o pedido que chega pronto para a cozinha.
                 </p>
             </div>
 
             <div class="demo-palco">
                 <div class="celular">
                     <div class="cel-topo">
-                        <div class="cel-avatar">CF</div>
+                        <div class="cel-avatar">FB</div>
                         <div>
-                            <strong>Clima Fácil Ar-condicionado</strong>
+                            <strong>Fornada Bolos Caseiros</strong>
                             <small>online</small>
                         </div>
                         <button class="cel-reiniciar" id="flow-reiniciar" title="Recomeçar" aria-label="Recomeçar">↺</button>
@@ -413,41 +420,69 @@
 
                 <div class="bastidor">
                     <div class="bastidor-bloco resumo" id="resumo">
-                        <p class="bastidor-titulo">O que chega para o atendimento</p>
+                        <p class="bastidor-titulo">O que chega para a cozinha</p>
                         <ol class="etapas" id="etapas" aria-label="Telas do formulário">
-                            <li>Serviço</li>
-                            <li>Dia e nome</li>
+                            <li>Sabor</li>
+                            <li>Dia e entrega</li>
                             <li>Confirmar</li>
                         </ol>
                         <dl class="ficha" id="ficha"></dl>
-                        <p class="resumo-nota" id="resumo-nota">Toque em <strong>Agendar visita</strong> no celular para começar.</p>
+                        <p class="resumo-nota" id="resumo-nota">Toque em <strong>Encomendar bolo</strong> no celular para começar.</p>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- ===================== AUTOMAÇÃO ===================== -->
-    <section id="automacao" class="secao" data-robo-fala="Isso aqui roda sozinho.">
-        <div class="secao-cabeca" data-camada>
-            <h2>Automação do dia a dia</h2>
-            <p class="secao-texto">Trabalho repetitivo vira script. Escolha uma tarefa e veja uma simulação do que acontece.</p>
-        </div>
-
-        <div class="terminal" data-camada>
-            <div class="terminal-barra">
-                <span></span><span></span><span></span>
-                <p>simulação</p>
+    <!-- ===================== COMUNICAÇÃO ===================== -->
+    <section id="comunicacao" class="comunica" data-robo-fala="Ele explica tudo assim.">
+        <div class="comunica-palco">
+            <div class="comunica-texto">
+                <h2>Antes do código, a conversa</h2>
+                <p class="secao-texto">
+                    Venho treinando minha comunicação porque, em chatbot, ela pesa tanto quanto o código. É ela que me
+                    faz entender o que o cliente precisa, explicar o que dá para fazer e manter todo mundo sabendo em que pé está.
+                </p>
+                <p class="comunica-aviso">Uma conversa de exemplo, do jeito que eu trabalho.</p>
+                <p class="comunica-resultado" id="comunica-resultado">
+                    Boa comunicação vira bom resultado: menos retrabalho, prazo cumprido e cliente tranquilo.
+                </p>
             </div>
-            <div class="terminal-tarefas" id="tarefas" role="group" aria-label="Tarefas"></div>
-            <div class="terminal-tela" id="terminal" aria-live="polite"></div>
+
+            <div class="comunica-janela">
+                <div class="comunica-topo">
+                    <span class="cel-avatar">FB</span>
+                    <div>
+                        <strong>Fornada Bolos Caseiros</strong>
+                        <small>conversa com a cliente</small>
+                    </div>
+                </div>
+                <ol class="comunica-conversa" id="comunica-conversa" aria-label="Conversa de exemplo com uma cliente">
+                    <li class="cm cm-cliente">Oi, Henrique! Quero um bot pra vender mais bolo pelo WhatsApp.</li>
+                    <li class="cm cm-eu" data-atitude="pergunto antes de supor">Bora! Antes de montar, me conta: hoje, o que mais perguntam por lá?</li>
+                    <li class="cm cm-cliente">Sabor, preço e se dá pra entregar no sábado. Respondo tudo na mão.</li>
+                    <li class="cm cm-eu" data-atitude="explico sem jargão">Então o bot começa por aí: mostra os três sabores com o preço e já marca a entrega. O que fugir disso vai direto pra você.</li>
+                    <li class="cm cm-eu" data-atitude="combino por escrito">Vou te mandar um resumo do que a gente combinou, pra ninguém ficar com dúvida.</li>
+                    <li class="cm-pausa">dois dias depois</li>
+                    <li class="cm cm-eu" data-atitude="aviso o andamento sem precisar cobrar"><b>Status:</b> sabores e encomenda prontos no teste.<br><b>Pendente:</b> texto da entrega de sábado. Te mando até amanhã.</li>
+                    <li class="cm cm-cliente">Testei aqui. Ficou do jeito que eu imaginei!</li>
+                    <li class="cm cm-eu" data-atitude="mostro o resultado">No ar. Toda segunda te mando quantas encomendas vieram pelo bot.</li>
+                </ol>
+            </div>
         </div>
     </section>
 
     <!-- ===================== PROJETOS ===================== -->
     <section id="projetos" class="secao folha" data-camada data-robo-fala="Ele faz site também!">
-        <div class="secao-cabeca">
-            <h2>Sites que eu fiz</h2>
+        <div class="secao-cabeca projetos-cabeca">
+            <div>
+                <h2>Também faço sites para empresas</h2>
+                <p class="secao-texto">
+                    Página de apresentação, cardápio, agendamento, contato direto no WhatsApp. Se a sua empresa precisa
+                    de um site, me chama. Esses dois eu fiz:
+                </p>
+            </div>
+            <a class="botao botao-escuro" href="https://www.linkedin.com/in/henriquemaiadev/" target="_blank" rel="noopener">Pedir um site</a>
         </div>
         <div class="projetos">
             <a class="projeto inclina" href="https://henriquemaiadev.github.io/DrinkeirasWeb/" target="_blank" rel="noopener">
@@ -485,7 +520,7 @@
     <section id="contato" class="secao contato" data-robo-fala="Chama ele no LinkedIn!">
         <div data-camada>
             <h2>Vamos conversar?</h2>
-            <p class="secao-texto">O jeito mais rápido de falar comigo é pelo LinkedIn.</p>
+            <p class="secao-texto">Um bot para o seu atendimento ou um site para a sua empresa. O jeito mais rápido de falar comigo é pelo LinkedIn.</p>
             <a class="botao botao-cheio" href="https://www.linkedin.com/in/henriquemaiadev/" target="_blank" rel="noopener">Abrir meu LinkedIn</a>
         </div>
     </section>
@@ -508,5 +543,7 @@
 <script src="js/bit-chat.js"></script>
 <script src="js/rolagem.js"></script>
 <script src="js/narrativa.js"></script>
+<script src="js/comunicacao.js"></script>
+<script src="js/som.js"></script>
 </body>
 </html>
