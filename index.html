@@ -154,6 +154,7 @@
     <a class="marca" href="#inicio">henrique<span>.</span>maia</a>
     <nav>
         <a href="#sobre">Sobre</a>
+        <a href="#nasce">Processo</a>
         <a href="#demos">Demos</a>
         <a href="#automacao">Automação</a>
         <a href="#projetos">Projetos</a>
@@ -174,7 +175,14 @@
                 <a class="botao" href="https://www.linkedin.com/in/henriquemaiadev/" target="_blank" rel="noopener">Falar comigo</a>
             </div>
         </div>
-        <a class="rolar-dica" href="#sobre" aria-label="Descer para o conteúdo"></a>
+        <a class="rolar-dica" href="#manifesto" aria-label="Descer para o conteúdo"></a>
+    </section>
+
+    <!-- ===================== MANIFESTO ===================== -->
+    <section id="manifesto" class="manifesto" data-robo-fala="Lê comigo.">
+        <div class="manifesto-palco">
+            <p class="manifesto-frase" id="manifesto-frase">Bot bom não parece robô. Ele entende quando você escreve do seu jeito, resolve rápido e sabe a hora de <em>chamar uma pessoa.</em></p>
+        </div>
     </section>
 
     <!-- ===================== SOBRE ===================== -->
@@ -194,6 +202,132 @@
             </div>
 
             <div class="perfil" id="perfil" aria-label="Meu perfil em forma de objeto JavaScript"></div>
+        </div>
+    </section>
+
+    <!-- ===================== COMO UM BOT NASCE ===================== -->
+    <section id="nasce" class="nasce" data-robo-fala="Agora eu monto um!" aria-labelledby="nasce-titulo">
+        <div class="nasce-palco">
+            <div class="nasce-cabeca">
+                <div>
+                    <h2 id="nasce-titulo">Como um bot nasce</h2>
+                    <p class="nasce-dica">Continue rolando. O fluxo se monta na sua frente.</p>
+                </div>
+                <p class="nasce-contador" aria-hidden="true"><span id="nasce-atual">01</span> / 06</p>
+            </div>
+
+            <div class="nasce-janela" id="nasce-janela">
+                <div class="nasce-trilho" id="nasce-trilho">
+                    <svg class="nasce-fios" id="nasce-fios" aria-hidden="true"></svg>
+
+                    <article class="passo">
+                        <div class="bloco">
+                            <div class="bloco-topo"><span class="bloco-icone">▶</span><strong>Início</strong><small>entrada</small></div>
+                            <div class="bloco-corpo">
+                                <p class="b-msg b-cliente" style="--i:0">cadê meu pedido?</p>
+                                <p class="b-nota" style="--i:1">mensagem que o cliente manda</p>
+                            </div>
+                        </div>
+                        <div class="passo-texto">
+                            <span class="passo-num">01</span>
+                            <h3>Escutar primeiro</h3>
+                            <p>Antes de qualquer bloco, eu leio o que as pessoas mais perguntam. Quase sempre começa com "cadê meu pedido?".</p>
+                        </div>
+                    </article>
+
+                    <article class="passo">
+                        <div class="bloco">
+                            <div class="bloco-topo"><span class="bloco-icone">≡</span><strong>Menu</strong><small>botões</small></div>
+                            <div class="bloco-corpo">
+                                <p class="b-msg" style="--i:0">Como posso te ajudar?</p>
+                                <div class="b-botoes">
+                                    <span style="--i:1">Consultar pedido</span>
+                                    <span style="--i:2">Trocar produto</span>
+                                    <span style="--i:3">Falar com atendente</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="passo-texto">
+                            <span class="passo-num">02</span>
+                            <h3>Desenhar o caminho</h3>
+                            <p>Cada pergunta vira um caminho, e cada caminho precisa de uma saída. Nada de beco sem saída.</p>
+                        </div>
+                    </article>
+
+                    <article class="passo">
+                        <div class="bloco">
+                            <div class="bloco-topo"><span class="bloco-icone">?</span><strong>Pedir CPF</strong><small>pergunta</small></div>
+                            <div class="bloco-corpo">
+                                <p class="b-msg" style="--i:0">Me manda o CPF do titular da compra.</p>
+                                <p class="b-espera" style="--i:1"><i></i>aguardando resposta → <b>cpf</b></p>
+                            </div>
+                        </div>
+                        <div class="passo-texto">
+                            <span class="passo-num">03</span>
+                            <h3>Montar na Blip</h3>
+                            <p>Os caminhos viram blocos na plataforma Blip: mensagens, botões e perguntas que esperam a resposta da pessoa.</p>
+                        </div>
+                    </article>
+
+                    <article class="passo">
+                        <div class="bloco">
+                            <div class="bloco-topo"><span class="bloco-icone">{ }</span><strong>Consultar pedido</strong><small>script + API</small></div>
+                            <div class="bloco-corpo">
+                                <p class="b-codigo" style="--i:0">validarCpf(cpf) <b>✓</b></p>
+                                <p class="b-codigo" style="--i:1">GET /pedidos <b>200</b></p>
+                                <p class="b-msg" style="--i:2">Seu pedido saiu para entrega 🚚</p>
+                            </div>
+                        </div>
+                        <div class="passo-texto">
+                            <span class="passo-num">04</span>
+                            <h3>Ligar nos sistemas</h3>
+                            <p>Um script confere o CPF e pergunta ao sistema da loja onde o pedido está. A resposta chega em segundos.</p>
+                        </div>
+                    </article>
+
+                    <article class="passo">
+                        <div class="bloco">
+                            <div class="bloco-topo"><span class="bloco-icone">↗</span><strong>Atendente</strong><small>transbordo</small></div>
+                            <div class="bloco-corpo">
+                                <p class="b-nota" style="--i:0">não entendeu 2 vezes</p>
+                                <p class="b-msg" style="--i:1">Vou te passar para alguém do time 🙋</p>
+                                <p class="b-espera" style="--i:2"><i></i>fila → <b>atendimento geral</b></p>
+                            </div>
+                        </div>
+                        <div class="passo-texto">
+                            <span class="passo-num">05</span>
+                            <h3>Saber a hora de parar</h3>
+                            <p>Se o bot não entende duas vezes, ele chama uma pessoa. Bot bom não prende ninguém num loop.</p>
+                        </div>
+                    </article>
+
+                    <article class="passo">
+                        <div class="bloco">
+                            <div class="bloco-topo"><span class="bloco-icone">✓</span><strong>No ar</strong><small>relatório</small></div>
+                            <div class="bloco-corpo">
+                                <div class="b-barras">
+                                    <p style="--i:0; --v:0.68"><span>consultar pedido</span><i></i></p>
+                                    <p style="--i:1; --v:0.21"><span>trocar produto</span><i></i></p>
+                                    <p style="--i:2; --v:0.11"><span>atendente</span><i></i></p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="passo-texto">
+                            <span class="passo-num">06</span>
+                            <h3>Publicar e medir</h3>
+                            <p>Testo no WhatsApp, publico e acompanho o que as pessoas mais escolhem. O número diz onde melhorar.</p>
+                        </div>
+                    </article>
+
+                    <article class="passo passo-final">
+                        <div class="passo-texto">
+                            <h3>Pronto. Quer ver um funcionando?</h3>
+                            <p>Esse mesmo fluxo está rodando na demo logo abaixo.</p>
+                            <button class="botao botao-cheio" type="button" data-guiar="demo-loja">Testar a demo</button>
+                        </div>
+                    </article>
+                </div>
+            </div>
         </div>
     </section>
 
@@ -363,11 +497,16 @@
     <a href="https://github.com/HenriqueMaiaDev" target="_blank" rel="noopener">github.com/HenriqueMaiaDev</a>
 </footer>
 
+<nav class="trilha" id="trilha" aria-label="Partes da página"></nav>
+
+<script src="https://unpkg.com/lenis@1.3.30/dist/lenis.min.js" integrity="sha384-z+kih++H4MusvnV4RVSUxpzFn/GVoeNl+dnM4RUkmy8lIBvvB4E1q9sINYhS9Bcj" crossorigin="anonymous"></script>
 <script src="js/chat.js"></script>
 <script src="js/flow.js"></script>
 <script src="js/secoes.js"></script>
 <script src="js/profundidade.js"></script>
 <script src="js/robo.js"></script>
 <script src="js/bit-chat.js"></script>
+<script src="js/rolagem.js"></script>
+<script src="js/narrativa.js"></script>
 </body>
 </html>

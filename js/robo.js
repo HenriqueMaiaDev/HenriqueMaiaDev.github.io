@@ -120,14 +120,27 @@
         fala.classList.remove("mostrar");
     }
 
-    function pegar() {
+    // feixe: por um tempo (pegar) ou preso enquanto alguém pedir (feixe(true))
+    let feixeFixo = false;
+
+    function marcarFeixe() {
+        robo.classList.toggle("pegando", pegando || feixeFixo);
+    }
+
+    function pegar(ms) {
         pegando = true;
-        robo.classList.add("pegando");
+        marcarFeixe();
         clearTimeout(timerPega);
         timerPega = setTimeout(function () {
             pegando = false;
-            robo.classList.remove("pegando");
-        }, 1400);
+            marcarFeixe();
+        }, ms || 1400);
+    }
+
+    function feixe(ligado) {
+        if (feixeFixo === !!ligado) return;
+        feixeFixo = !!ligado;
+        marcarFeixe();
     }
 
     // ---------- emoções ----------
@@ -149,6 +162,7 @@
     let estacaoAtual = -1;
     let chatAberto = false;
     let guiando = null;       // { desde, chegada, parado, alvo }
+    let seguidor = null;      // função que devolve {x, y, s} quando outra parte do site quer o robô
     let arrastando = false;
     let lancadoAte = 0;       // depois de jogado, a mola fica frouxa um tempo
     let ultimaAtividade = agora();
@@ -312,7 +326,8 @@
         guiando = { desde: agora(), chegada: chegada || "Chegamos!", parado: 0, alvo: el };
         falar("Vem comigo!", 1800, true);
         const destino = Math.max(0, topoNaPagina(el) - 90);
-        window.scrollTo({ top: destino, behavior: semMovimento ? "auto" : "smooth" });
+        if (window.rolarPara) window.rolarPara(destino);
+        else window.scrollTo({ top: destino, behavior: semMovimento ? "auto" : "smooth" });
     }
 
     function terminarGuia() {
@@ -454,10 +469,15 @@
         let ty;
         let ts;
         const lugar = chatAberto ? assento() : null;
+        const seguir = !lugar && !guiando && seguidor ? seguidor() : null;
         if (lugar) {
             tx = lugar.x;
             ty = lugar.y;
             ts = lugar.s;
+        } else if (seguir) {
+            tx = seguir.x;
+            ty = seguir.y;
+            ts = seguir.s;
         } else {
             tx = entre(p.topo.x, p.pista.x, saida);
             ty = entre(p.topo.y, p.pista.y, saida);
@@ -541,7 +561,7 @@
         // ----- olhos -----
         let ox = 0;
         let oy = 0;
-        if (pegando) {
+        if (pegando || feixeFixo) {
             ox = -7;
             oy = 1;
         } else if (chatAberto) {
@@ -635,6 +655,11 @@
         guiar: guiar,
         sentar: sentar,
         falarBoca: falarBoca,
+        pegar: pegar,
+        feixe: feixe,
+        seguir: function (fn) { seguidor = typeof fn === "function" ? fn : null; },
+        posicao: function () { return { x: x, y: y, s: s }; },
+        topo: function () { return posicoes().topo; },
         dormindo: function () { return emocaoAtual === "dormindo"; }
     };
 

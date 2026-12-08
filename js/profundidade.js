@@ -34,6 +34,8 @@
     });
     const heroConteudo = document.querySelector(".hero-conteudo");
     const piso = document.querySelector(".piso");
+    // o título não some junto: as letras são sugadas pelo Bit (narrativa.js)
+    const heroSomem = Array.prototype.slice.call(document.querySelectorAll(".hero .rotulo, .hero-texto, .hero-acoes"));
 
     function limitar(v) { return Math.max(0, Math.min(1, v)); }
     function suavizar(t) { return 1 - Math.pow(1 - t, 2); }
@@ -103,7 +105,9 @@
         const p = limitar(rolagemSuave / (vh * 0.85));
         if (heroConteudo) {
             heroConteudo.style.transform = "translate3d(0," + (p * -60).toFixed(1) + "px,0) scale(" + (1 - p * 0.12).toFixed(4) + ")";
-            heroConteudo.style.opacity = (1 - p * 1.1).toFixed(3);
+            const opacidade = (1 - p * 1.1).toFixed(3);
+            heroSomem.forEach(function (el) { el.style.opacity = opacidade; });
+            if (!raiz.classList.contains("letras-sugadas") && titulo) titulo.style.opacity = opacidade;
         }
         if (piso) {
             piso.style.transform = "translate3d(0," + (p * 120).toFixed(1) + "px,0)";
