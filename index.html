@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Henrique Maia · Desenvolvedor de chatbots</title>
+    <meta name="description" content="Desenvolvedor de chatbots: fluxos de conversa, JavaScript, integração com APIs e WhatsApp Flows. Demos interativas.">
+    <meta property="og:title" content="Henrique Maia · Desenvolvedor de chatbots">
+    <meta property="og:description" content="Fluxos de conversa, JavaScript, APIs e WhatsApp Flows. Teste as demos no navegador.">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230d0d0d'/><text x='16' y='22' font-family='monospace' font-size='15' fill='white' text-anchor='middle'>HM</text></svg>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topo">
+    <a class="marca" href="#inicio">henrique<span>.maia</span></a>
+    <nav>
+        <a href="#sobre">Sobre</a>
+        <a href="#demos">Demos</a>
+        <a href="#automacao">Automação</a>
+        <a href="#projetos">Projetos</a>
+        <a class="nav-contato" href="https://www.linkedin.com/in/henriquemaiadev/" target="_blank" rel="noopener">LinkedIn</a>
+    </nav>
+</header>
+
+<main>
+
+    <!-- ===================== INÍCIO ===================== -->
+    <section id="inicio" class="hero">
+        <p class="rotulo">// desenvolvedor de chatbots</p>
+        <h1>Bots que resolvem o problema do cliente <span class="sublinhado">sem fila de espera</span>.</h1>
+        <p class="hero-texto">
+            Eu crio e mantenho bots de atendimento e de vendas no WhatsApp. O bot entende o que a pessoa quer,
+            busca a informação no sistema da empresa e resolve ali mesmo. Quando precisa, passa para um atendente.
+        </p>
+        <div class="hero-acoes">
+            <a class="botao botao-cheio" href="#demos">Testar as demos</a>
+            <a class="botao" href="https://www.linkedin.com/in/henriquemaiadev/" target="_blank" rel="noopener">Falar comigo</a>
+        </div>
+        <p class="digitando" aria-hidden="true"><span id="digitando"></span><span class="cursor">▍</span></p>
+    </section>
+
+    <!-- ===================== SOBRE ===================== -->
+    <section id="sobre" class="secao">
+        <div class="secao-cabeca">
+            <p class="rotulo">// sobre</p>
+            <h2>O que eu faço</h2>
+        </div>
+
+        <div class="sobre-grade">
+            <div class="cartoes">
+                <article class="cartao">
+                    <h3>Fluxos de conversa</h3>
+                    <p>Menus, perguntas, validação do que o cliente digita e transbordo para atendente humano.</p>
+                </article>
+                <article class="cartao">
+                    <h3>JavaScript</h3>
+                    <p>Os scripts por trás do bot: regras de negócio, tratamento de dados e mensagens montadas na hora.</p>
+                </article>
+                <article class="cartao">
+                    <h3>Integração com APIs</h3>
+                    <p>Consulta de pedido, cadastro, rastreio de entrega, envio de código de verificação.</p>
+                </article>
+                <article class="cartao">
+                    <h3>WhatsApp Flows</h3>
+                    <p>Formulários dentro do WhatsApp, montados a partir do design das telas e validados antes de subir.</p>
+                </article>
+            </div>
+
+            <pre class="codigo"><code><span class="c-k">const</span> henrique = {
+    cargo: <span class="c-s">"Chatbot Developer"</span>,
+    linguagens: [<span class="c-s">"JavaScript"</span>, <span class="c-s">"HTML"</span>, <span class="c-s">"CSS"</span>],
+    ferramentas: [<span class="c-s">"PowerShell"</span>, <span class="c-s">"Git"</span>, <span class="c-s">"Postman"</span>],
+    integracoes: [<span class="c-s">"APIs REST"</span>, <span class="c-s">"JSON"</span>, <span class="c-s">"Webhooks"</span>],
+    plataformas: [<span class="c-s">"Blip"</span>, <span class="c-s">"WhatsApp"</span>],
+    setores: [<span class="c-s">"varejo"</span>, <span class="c-s">"saúde"</span>, <span class="c-s">"e-commerce"</span>],
+    foco: <span class="c-s">"automação de atendimento"</span>
+};</code></pre>
+        </div>
+
+        <ol class="processo">
+            <li><span>01</span><strong>Entender</strong>O que o cliente final precisa resolver e onde a informação mora.</li>
+            <li><span>02</span><strong>Desenhar</strong>A jornada: caminhos, exceções e quando chamar uma pessoa.</li>
+            <li><span>03</span><strong>Construir</strong>Blocos, scripts e integrações, seguindo o padrão do time.</li>
+            <li><span>04</span><strong>Testar e publicar</strong>Testo os caminhos, guardo evidência e publico com backup.</li>
+        </ol>
+    </section>
+
+    <!-- ===================== DEMOS ===================== -->
+    <section id="demos" class="secao">
+        <div class="secao-cabeca">
+            <p class="rotulo">// demos</p>
+            <h2>Teste aqui mesmo</h2>
+            <p class="secao-texto">Empresa e dados fictícios. Tudo roda no seu navegador, nada é enviado para lugar nenhum.</p>
+        </div>
+
+        <!-- Demo 1: chat -->
+        <div class="demo">
+            <div class="demo-info">
+                <h3>1. Atendimento de uma loja</h3>
+                <p>
+                    Consulta de pedido com validação de CPF, troca de produto e transbordo. Use os botões ou escreva do seu jeito
+                    (ex.: <em>"cadê meu pedido?"</em>). Do lado, você vê o que acontece por trás: em que bloco a conversa está,
+                    a intenção entendida e as chamadas de API.
+                </p>
+            </div>
+
+            <div class="demo-palco">
+                <div class="celular">
+                    <div class="cel-topo">
+                        <div class="cel-avatar">LM</div>
+                        <div>
+                            <strong>Loja Modelo</strong>
+                            <small id="chat-status">online</small>
+                        </div>
+                        <button class="cel-reiniciar" id="chat-reiniciar" title="Recomeçar a conversa">↺</button>
+                    </div>
+                    <div class="cel-conversa" id="chat-conversa"></div>
+                    <div class="cel-sugestoes" id="chat-sugestoes"></div>
+                    <form class="cel-entrada" id="chat-form" autocomplete="off">
+                        <input id="chat-input" type="text" placeholder="Mensagem" maxlength="120">
+                        <button type="submit" aria-label="Enviar">➤</button>
+                    </form>
+                </div>
+
+                <div class="bastidor">
+                    <div class="bastidor-bloco">
+                        <p class="bastidor-titulo">fluxo</p>
+                        <svg id="mapa" viewBox="0 0 560 330" role="img" aria-label="Mapa do fluxo do bot"></svg>
+                    </div>
+                    <div class="bastidor-bloco">
+                        <p class="bastidor-titulo">log <button class="limpar" id="log-limpar">limpar</button></p>
+                        <div class="log" id="log"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Demo 2: WhatsApp Flow -->
+        <div class="demo">
+            <div class="demo-info">
+                <h3>2. Agendamento com WhatsApp Flow</h3>
+                <p>
+                    Um formulário que abre dentro do WhatsApp. As telas são desenhadas a partir de um <strong>Flow JSON</strong>
+                    (o mesmo formato que a Meta usa): ao lado, você vê o JSON da tela aberta e, no fim, o que volta para o bot.
+                </p>
+            </div>
+
+            <div class="demo-palco">
+                <div class="celular">
+                    <div class="cel-topo">
+                        <div class="cel-avatar">CF</div>
+                        <div>
+                            <strong>Clima Fácil Ar-condicionado</strong>
+                            <small>online</small>
+                        </div>
+                        <button class="cel-reiniciar" id="flow-reiniciar" title="Recomeçar">↺</button>
+                    </div>
+                    <div class="cel-conversa" id="flow-conversa"></div>
+                    <div class="flow-folha" id="flow-folha" hidden>
+                        <div class="flow-cabeca">
+                            <button id="flow-voltar" aria-label="Voltar">✕</button>
+                            <strong id="flow-titulo"></strong>
+                            <span></span>
+                        </div>
+                        <div class="flow-corpo" id="flow-corpo"></div>
+                        <div class="flow-rodape" id="flow-rodape"></div>
+                    </div>
+                </div>
+
+                <div class="bastidor">
+                    <div class="bastidor-bloco bastidor-json">
+                        <div class="abas">
+                            <button class="aba ativa" data-aba="tela">tela atual</button>
+                            <button class="aba" data-aba="flow">flow completo</button>
+                            <button class="aba" data-aba="resposta">resposta para o bot</button>
+                        </div>
+                        <pre class="json" id="flow-json"></pre>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== AUTOMAÇÃO ===================== -->
+    <section id="automacao" class="secao">
+        <div class="secao-cabeca">
+            <p class="rotulo">// automação</p>
+            <h2>Ferramentas que eu fiz para o dia a dia</h2>
+            <p class="secao-texto">Trabalho repetitivo vira script. Estas rodam no meu fluxo de trabalho hoje.</p>
+        </div>
+        <div class="cartoes cartoes-4">
+            <article class="cartao">
+                <p class="cartao-tag">PowerShell · API</p>
+                <h3>Publicação de fluxos</h3>
+                <p>Baixa o fluxo do bot, faz backup, aplica a alteração e publica. Antes de gravar, confere se tem alguém editando o fluxo.</p>
+            </article>
+            <article class="cartao">
+                <p class="cartao-tag">Flow JSON</p>
+                <h3>Flows a partir do design</h3>
+                <p>Lê o protótipo das telas e monta o Flow JSON já conferido com as regras da Meta, pronto para colar no editor.</p>
+            </article>
+            <article class="cartao">
+                <p class="cartao-tag">PowerShell · JSON</p>
+                <h3>Migração de padrão</h3>
+                <p>Converte fluxos antigos para a versão nova do padrão do time, bloco por bloco, sem refazer na mão.</p>
+            </article>
+            <article class="cartao">
+                <p class="cartao-tag">Testes</p>
+                <h3>Evidência de teste</h3>
+                <p>Prints da conversa em formato de celular e transcrição de áudio, prontos para anexar na tarefa.</p>
+            </article>
+        </div>
+    </section>
+
+    <!-- ===================== PROJETOS ===================== -->
+    <section id="projetos" class="secao">
+        <div class="secao-cabeca">
+            <p class="rotulo">// projetos web</p>
+            <h2>Sites</h2>
+        </div>
+        <div class="projetos">
+            <a class="projeto" href="https://henriquemaiadev.github.io/DrinkeirasWeb/" target="_blank" rel="noopener">
+                <div class="projeto-janela">
+                    <span></span><span></span><span></span>
+                    <p>henriquemaiadev.github.io/DrinkeirasWeb</p>
+                </div>
+                <div class="projeto-corpo">
+                    <h3>Drinkeiras</h3>
+                    <p>Site de um serviço de bartenders para eventos. O formulário de contato monta a mensagem e abre direto no WhatsApp.</p>
+                    <span class="projeto-link">abrir site →</span>
+                </div>
+            </a>
+            <a class="projeto" href="https://henriquemaiadev.github.io/Larissa-Torres-WEB/" target="_blank" rel="noopener">
+                <div class="projeto-janela">
+                    <span></span><span></span><span></span>
+                    <p>henriquemaiadev.github.io/Larissa-Torres-WEB</p>
+                </div>
+                <div class="projeto-corpo">
+                    <h3>Larissa Torres</h3>
+                    <p>Site de apresentação para uma terapeuta: quem é, como funciona o atendimento e como agendar.</p>
+                    <span class="projeto-link">abrir site →</span>
+                </div>
+            </a>
+        </div>
+    </section>
+
+    <!-- ===================== CONTATO ===================== -->
+    <section id="contato" class="secao contato">
+        <p class="rotulo">// contato</p>
+        <h2>Vamos conversar?</h2>
+        <p class="secao-texto">O jeito mais rápido de falar comigo é pelo LinkedIn.</p>
+        <a class="botao botao-cheio" href="https://www.linkedin.com/in/henriquemaiadev/" target="_blank" rel="noopener">Abrir LinkedIn</a>
+    </section>
+
+</main>
+
+<footer class="rodape">
+    <p>Henrique Maia · feito à mão com HTML, CSS e JavaScript</p>
+    <a href="https://github.com/HenriqueMaiaDev" target="_blank" rel="noopener">github.com/HenriqueMaiaDev</a>
+</footer>
+
+<script src="js/chat.js"></script>
+<script src="js/flow.js"></script>
+<script src="js/site.js"></script>
+</body>
+</html>
