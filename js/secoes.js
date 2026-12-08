@@ -221,7 +221,7 @@
         return div;
     }
 
-    async function rodar(indice) {
+    async function rodar(indice, pelaPessoa) {
         const minha = ++execucao;
         const tarefa = TAREFAS[indice];
 
@@ -254,6 +254,11 @@
                 await esperar(tipo === "fraco" ? 220 : 520);
             }
         }
+
+        // quando foi a pessoa que mandou rodar, o Bit (robô do site) reage
+        if (pelaPessoa && minha === execucao) {
+            window.dispatchEvent(new CustomEvent("robo", { detail: { fala: "Feito! ✓", emocao: "feliz", ms: 1400 } }));
+        }
     }
 
     if (tarefasEl && tela) {
@@ -262,7 +267,7 @@
             b.type = "button";
             b.textContent = tarefa.rotulo;
             b.setAttribute("aria-pressed", "false");
-            b.addEventListener("click", function () { rodar(i); });
+            b.addEventListener("click", function () { rodar(i, true); });
             tarefasEl.appendChild(b);
         });
 

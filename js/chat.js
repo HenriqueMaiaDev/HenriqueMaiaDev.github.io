@@ -366,6 +366,11 @@
         sugerir([{ titulo: "usar CPF de exemplo", texto: gerarCpf }]);
     }
 
+    // o Bit (robô do site) reage ao que acontece na demo
+    function avisarRobo(detalhe) {
+        window.dispatchEvent(new CustomEvent("robo", { detail: detalhe }));
+    }
+
     async function validarCpf(texto) {
         const cpf = texto.replace(/\D/g, "");
 
@@ -380,6 +385,7 @@
                 await atendente("cpf inválido 3x");
                 return;
             }
+            avisarRobo({ fala: "Ops, CPF errado!", emocao: "susto", ms: 900 });
             await bot("Hmm, esse CPF não parece válido. Confere e me manda de novo?");
             return;
         }
@@ -474,6 +480,8 @@
 
     async function fim(nota) {
         registrar("tracking", "avaliacao = " + nota);
+        if (nota === "otimo") avisarRobo({ comemorar: true, fala: "Nota máxima! 🎉" });
+        else if (nota === "ruim") avisarRobo({ fala: "Poxa… anotado.", ms: 1400 });
         irPara("fim");
         estado.etapa = "fim";
         await bot(nota === "ruim"
@@ -488,6 +496,7 @@
         sugerir([]);
         await bot("Certo! Vou te passar para alguém do nosso time. Já já te respondem por aqui 🙋");
         registrar("transbordo", "fila = atendimento_geral · motivo = " + motivo);
+        avisarRobo({ fala: "Foi pro atendente humano 👋", ms: 1800 });
         irPara("fim");
         adicionarMensagem("Conversa transferida para a fila Atendimento geral\n(na demo, termina aqui · ↺ para recomeçar)", "sistema");
     }

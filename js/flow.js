@@ -409,6 +409,9 @@
         }, 700);
 
         atualizarPainel();
+
+        // o Bit (robô do site) comemora junto
+        window.dispatchEvent(new CustomEvent("robo", { detail: { comemorar: true, fala: "Agendado! 🎉" } }));
     }
 
     // ---------- conversa ----------

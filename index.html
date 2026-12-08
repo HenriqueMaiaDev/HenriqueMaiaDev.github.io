@@ -25,15 +25,19 @@
 </div>
 
 <!-- ===================== ROBÔ (acompanha a rolagem) ===================== -->
-<div class="robo" id="robo" aria-hidden="true">
-    <div class="robo-fala" id="robo-fala"></div>
+<canvas class="robo-rastro" id="robo-rastro" aria-hidden="true"></canvas>
+
+<div class="robo" id="robo">
+    <div class="robo-fala" id="robo-fala" aria-hidden="true"></div>
     <div class="robo-escala">
         <div class="robo-entrada">
             <div class="robo-flutua">
-                <span class="orbita orbita-1"><i></i></span>
-                <span class="orbita orbita-2"><i></i></span>
-                <span class="robo-feixe"></span>
-                <svg class="robo-svg" viewBox="0 0 200 270" width="200" height="270">
+                <span class="orbita orbita-1" aria-hidden="true"><i></i></span>
+                <span class="orbita orbita-2" aria-hidden="true"><i></i></span>
+                <span class="robo-feixe" aria-hidden="true"></span>
+                <span class="robo-zzz" aria-hidden="true"><i>z</i><i>z</i><i>Z</i></span>
+                <button class="robo-alvo" id="robo-alvo" type="button" aria-label="Conversar com o Bit, o robô assistente" aria-controls="bit-chat" aria-expanded="false"></button>
+                <svg class="robo-svg" viewBox="0 0 200 270" width="200" height="270" aria-hidden="true">
                     <defs>
                         <linearGradient id="r-casco" x1="0" y1="0" x2="1" y2="1">
                             <stop offset="0" stop-color="#ffffff"/>
@@ -99,13 +103,52 @@
                             <rect class="r-olho" x="72" y="72" width="15" height="22" rx="7.5" fill="#ff8fa6"/>
                             <rect class="r-olho" x="113" y="72" width="15" height="22" rx="7.5" fill="#ff8fa6"/>
                         </g>
+                        <!-- olhos por emoção -->
+                        <g class="r-olhos-feliz">
+                            <path d="M71 89 Q79.5 72 88 89" stroke="#ff8fa6" stroke-width="5.5" fill="none" stroke-linecap="round"/>
+                            <path d="M112 89 Q120.5 72 129 89" stroke="#ff8fa6" stroke-width="5.5" fill="none" stroke-linecap="round"/>
+                        </g>
+                        <g class="r-olhos-tonto">
+                            <path class="r-espiral" d="M79.5 83 m-1.5 0 a1.5 1.5 0 1 1 3 0 a3.5 3.5 0 1 1 -7 0 a5.5 5.5 0 1 1 11 0 a7.5 7.5 0 1 1 -15 0" stroke="#ff8fa6" stroke-width="2.6" fill="none"/>
+                            <path class="r-espiral" d="M120.5 83 m-1.5 0 a1.5 1.5 0 1 1 3 0 a3.5 3.5 0 1 1 -7 0 a5.5 5.5 0 1 1 11 0 a7.5 7.5 0 1 1 -15 0" stroke="#ff8fa6" stroke-width="2.6" fill="none"/>
+                        </g>
+                        <g class="r-olhos-dormindo">
+                            <path d="M71 85 Q79.5 92 88 85" stroke="#ff8fa6" stroke-width="4" fill="none" stroke-linecap="round" opacity="0.7"/>
+                            <path d="M112 85 Q120.5 92 129 85" stroke="#ff8fa6" stroke-width="4" fill="none" stroke-linecap="round" opacity="0.7"/>
+                        </g>
                         <path class="r-boca" d="M91 102 Q100 108 109 102" stroke="#ff8fa6" stroke-width="3" fill="none" stroke-linecap="round" opacity="0.8"/>
+                        <ellipse class="r-boca-o" cx="100" cy="104.5" rx="4.5" ry="5.5" stroke="#ff8fa6" stroke-width="3" fill="none"/>
                     </g>
                 </svg>
             </div>
         </div>
     </div>
 </div>
+
+<!-- ===================== CHAT COM O BIT ===================== -->
+<section class="bit-chat" id="bit-chat" role="dialog" aria-label="Conversa com o Bit, o robô assistente" hidden>
+    <header class="bit-topo">
+        <div class="bit-avatar" aria-hidden="true">
+            <svg viewBox="0 0 40 32" width="40" height="32">
+                <rect x="2" y="2" width="36" height="28" rx="11" fill="#f2f2f2"/>
+                <rect x="7" y="7" width="26" height="18" rx="8" fill="#0a0a0a"/>
+                <rect x="12.5" y="11" width="4" height="7" rx="2" fill="#ff8fa6"/>
+                <rect x="23.5" y="11" width="4" height="7" rx="2" fill="#ff8fa6"/>
+            </svg>
+        </div>
+        <div class="bit-nome">
+            <strong>Bit</strong>
+            <small id="bit-status">robô assistente do Henrique</small>
+        </div>
+        <button class="bit-fechar" id="bit-fechar" type="button" aria-label="Fechar conversa">✕</button>
+    </header>
+    <div class="bit-conversa" id="bit-conversa" aria-live="polite"></div>
+    <div class="bit-sugestoes" id="bit-sugestoes"></div>
+    <form class="bit-entrada" id="bit-form" autocomplete="off">
+        <input id="bit-input" type="text" placeholder="Pergunte alguma coisa" maxlength="140" aria-label="Mensagem para o Bit">
+        <button type="submit" aria-label="Enviar">➤</button>
+    </form>
+</section>
 
 <header class="topo">
     <a class="marca" href="#inicio">henrique<span>.</span>maia</a>
@@ -162,7 +205,7 @@
         </div>
 
         <!-- Demo 1: chat -->
-        <div class="demo" data-camada>
+        <div class="demo" id="demo-loja" data-camada>
             <div class="demo-info">
                 <h3>Atendimento de uma loja</h3>
                 <p>
@@ -203,7 +246,7 @@
         </div>
 
         <!-- Demo 2: WhatsApp Flow -->
-        <div class="demo" data-camada>
+        <div class="demo" id="demo-flow" data-camada>
             <div class="demo-info">
                 <h3>Agendamento com WhatsApp Flow</h3>
                 <p>
@@ -325,5 +368,6 @@
 <script src="js/secoes.js"></script>
 <script src="js/profundidade.js"></script>
 <script src="js/robo.js"></script>
+<script src="js/bit-chat.js"></script>
 </body>
 </html>
