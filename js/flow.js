@@ -10,8 +10,9 @@
     const corpo = document.getElementById("flow-corpo");
     const rodape = document.getElementById("flow-rodape");
     const voltar = document.getElementById("flow-voltar");
-    const painel = document.getElementById("flow-json");
-    const abas = document.querySelectorAll(".aba");
+    const ficha = document.getElementById("ficha");
+    const etapas = document.getElementById("etapas");
+    const nota = document.getElementById("resumo-nota");
 
     // ---------- dias disponíveis (próximos 5 dias úteis) ----------
     function proximosDiasUteis(qtd) {
@@ -179,8 +180,7 @@
     let dados = {};         // "data" recebido pela tela
     let campos = {};        // valores do form da tela
     let historico = [];     // telas anteriores, para o botão voltar
-    let resposta = null;    // o que volta para o bot no fim
-    let abaAtual = "tela";
+    let resposta = null;    // respostas do Flow depois de concluído
 
     function acharTela(id) {
         return FLOW.screens.find(function (s) { return s.id === id; });
@@ -233,8 +233,6 @@
             if (el) corpo.appendChild(el);
         });
 
-        abaAtual = "tela";
-        atualizarPainel();
         validar();
     }
 
@@ -345,6 +343,7 @@
         campos[c.name] = false;
         cb.addEventListener("change", function () {
             campos[c.name] = cb.checked;
+            atualizarPainel();
         });
         const txt = document.createElement("span");
         txt.textContent = c.label;
@@ -368,6 +367,7 @@
 
     // O botão do rodapé só libera com os obrigatórios preenchidos.
     function validar() {
+        atualizarPainel();
         const b = rodape.querySelector("button");
         if (!b) return;
         const faltando = filhos(tela).some(function (c) {
@@ -394,17 +394,7 @@
     }
 
     function concluir(payload) {
-        resposta = {
-            type: "interactive",
-            interactive: {
-                type: "nfm_reply",
-                nfm_reply: {
-                    name: "flow",
-                    body: "Sent",
-                    response_json: Object.assign({ flow_token: "demo-" + Date.now().toString(36) }, payload)
-                }
-            }
-        };
+        resposta = payload;
 
         folha.hidden = true;
         tela = null;
@@ -418,7 +408,6 @@
                 (payload.lembrete ? "Te mando um lembrete no dia anterior." : "Qualquer coisa, é só chamar por aqui."), "bot");
         }, 700);
 
-        abaAtual = "resposta";
         atualizarPainel();
     }
 
@@ -437,7 +426,7 @@
         folha.hidden = true;
         tela = null;
         resposta = null;
-        abaAtual = "tela";
+        anteriores = {};
 
         const card = document.createElement("div");
         card.className = "msg-flow";
@@ -454,44 +443,63 @@
         atualizarPainel();
     }
 
-    // ---------- painel do JSON ----------
-    function realcar(obj) {
-        const json = JSON.stringify(obj, null, 2)
-            .replace(/&/g, "&amp;")
-            .replace(/</g, "&lt;")
-            .replace(/>/g, "&gt;");
-        return json.replace(/("(?:\\.|[^"\\])*")(\s*:)?|\b(true|false|null)\b|-?\d+(?:\.\d+)?/g, function (m, str, doisPontos) {
-            if (str && doisPontos) return '<span class="j-chave">' + str + "</span>" + doisPontos;
-            if (str) return '<span class="j-texto">' + str + "</span>";
-            return '<span class="j-valor">' + m + "</span>";
-        });
+    // ---------- resumo para o atendimento (sem JSON) ----------
+    const CAMPOS = [
+        ["servico", "Serviço"],
+        ["data", "Dia"],
+        ["periodo", "Período"],
+        ["nome", "Nome"],
+        ["lembrete", "Lembrete"]
+    ];
+    let anteriores = {};
+
+    function valorDoCampo(chave, valores) {
+        const v = valores[chave];
+        if (chave === "lembrete") {
+            if (v === true) return "Sim, no dia anterior";
+            if (v === false) return "Não";
+            return null;
+        }
+        return v || null;
     }
 
     function atualizarPainel() {
-        abas.forEach(function (a) {
-            a.classList.toggle("ativa", a.dataset.aba === abaAtual);
+        const valores = resposta || (tela ? Object.assign({}, dados, campos) : {});
+
+        // ficha com o que já foi respondido
+        ficha.innerHTML = "";
+        const agora = {};
+        CAMPOS.forEach(function (par) {
+            const valor = valorDoCampo(par[0], valores);
+            agora[par[0]] = valor;
+
+            const dt = document.createElement("dt");
+            dt.textContent = par[1];
+            const dd = document.createElement("dd");
+            dd.textContent = valor || "ainda não respondido";
+            if (!valor) dd.className = "vazio";
+            else if (valor !== anteriores[par[0]]) dd.className = "novo";
+            ficha.appendChild(dt);
+            ficha.appendChild(dd);
+        });
+        anteriores = agora;
+
+        // em que tela a pessoa está
+        const indice = resposta ? FLOW.screens.length : (tela ? FLOW.screens.indexOf(tela) : -1);
+        etapas.querySelectorAll("li").forEach(function (li, i) {
+            li.classList.toggle("feita", i < indice);
+            li.classList.toggle("atual", i === indice);
         });
 
-        if (abaAtual === "tela") {
-            painel.innerHTML = tela
-                ? realcar(tela)
-                : '<span class="j-vazio">// toque em "Agendar visita" para abrir o Flow</span>';
-        } else if (abaAtual === "flow") {
-            painel.innerHTML = realcar(FLOW);
+        if (resposta) {
+            nota.innerHTML = '<span class="selo">✓ Agendamento recebido</span><br>' +
+                "O bot confirmou na hora e o atendimento já recebe tudo organizado, sem perguntar de novo.";
+        } else if (tela) {
+            nota.textContent = "Tela " + (indice + 1) + " de " + FLOW.screens.length + ". O resumo vai se preenchendo enquanto você responde.";
         } else {
-            painel.innerHTML = resposta
-                ? realcar(resposta)
-                : '<span class="j-vazio">// conclua o Flow para ver o que volta para o bot</span>';
+            nota.innerHTML = "Toque em <strong>Agendar visita</strong> no celular para começar.";
         }
-        painel.scrollTop = 0;
     }
-
-    abas.forEach(function (a) {
-        a.addEventListener("click", function () {
-            abaAtual = a.dataset.aba;
-            atualizarPainel();
-        });
-    });
 
     voltar.addEventListener("click", function () {
         if (!historico.length) {

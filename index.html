@@ -4,10 +4,10 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Henrique Maia, desenvolvedor de chatbots</title>
-    <meta name="description" content="Desenvolvedor de chatbots: fluxos de conversa, JavaScript, integração com APIs e WhatsApp Flows. Demos interativas.">
+    <meta name="description" content="Desenvolvedor de chatbots na plataforma Blip: fluxos de conversa, JavaScript, integração com APIs e WhatsApp Flows.">
     <meta property="og:title" content="Henrique Maia, desenvolvedor de chatbots">
-    <meta property="og:description" content="Fluxos de conversa, JavaScript, APIs e WhatsApp Flows. Teste as demos no navegador.">
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230d0d0d'/><text x='16' y='22' font-family='monospace' font-size='15' fill='white' text-anchor='middle'>HM</text></svg>">
+    <meta property="og:description" content="Bots de atendimento e vendas no WhatsApp, feitos na plataforma Blip. Teste as demos no navegador.">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='9' fill='%230a0a0a'/><rect x='7' y='9' width='18' height='13' rx='6' fill='white'/><rect x='11' y='13' width='3' height='5' rx='1.5' fill='%23ff8fa6'/><rect x='18' y='13' width='3' height='5' rx='1.5' fill='%23ff8fa6'/></svg>">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,500..800&family=Fira+Code:wght@400;500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -21,12 +21,94 @@
     <span class="nebulosa n1"></span>
     <span class="nebulosa n2"></span>
     <span class="nebulosa n3"></span>
-    <span class="nebulosa n4"></span>
     <div class="grao"></div>
 </div>
 
+<!-- ===================== ROBÔ (acompanha a rolagem) ===================== -->
+<div class="robo" id="robo" aria-hidden="true">
+    <div class="robo-fala" id="robo-fala"></div>
+    <div class="robo-escala">
+        <div class="robo-entrada">
+            <div class="robo-flutua">
+                <span class="orbita orbita-1"><i></i></span>
+                <span class="orbita orbita-2"><i></i></span>
+                <span class="robo-feixe"></span>
+                <svg class="robo-svg" viewBox="0 0 200 270" width="200" height="270">
+                    <defs>
+                        <linearGradient id="r-casco" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0" stop-color="#ffffff"/>
+                            <stop offset="0.55" stop-color="#ececec"/>
+                            <stop offset="1" stop-color="#b9b9b9"/>
+                        </linearGradient>
+                        <linearGradient id="r-metal" x1="0" y1="0" x2="1" y2="0">
+                            <stop offset="0" stop-color="#9a9a9a"/>
+                            <stop offset="0.5" stop-color="#dcdcdc"/>
+                            <stop offset="1" stop-color="#8a8a8a"/>
+                        </linearGradient>
+                        <linearGradient id="r-visor" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0" stop-color="#1c1c1c"/>
+                            <stop offset="1" stop-color="#050505"/>
+                        </linearGradient>
+                        <linearGradient id="r-chama" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0" stop-color="#ffffff"/>
+                            <stop offset="0.35" stop-color="#ff8fa6"/>
+                            <stop offset="1" stop-color="#ff8fa6" stop-opacity="0"/>
+                        </linearGradient>
+                        <radialGradient id="r-luz" cx="0.5" cy="0.5" r="0.5">
+                            <stop offset="0" stop-color="#ffd3dc"/>
+                            <stop offset="1" stop-color="#ff8fa6"/>
+                        </radialGradient>
+                    </defs>
+
+                    <!-- chama do propulsor -->
+                    <g class="r-chama">
+                        <path d="M88 222 Q100 292 112 222 Z" fill="url(#r-chama)"/>
+                        <path d="M94 222 Q100 258 106 222 Z" fill="#ffffff" opacity="0.85"/>
+                    </g>
+                    <path d="M84 206 L116 206 L111 224 L89 224 Z" fill="url(#r-metal)"/>
+
+                    <!-- braços -->
+                    <g class="r-braco r-braco-e">
+                        <rect x="34" y="146" width="17" height="48" rx="8.5" fill="url(#r-casco)"/>
+                        <circle cx="42.5" cy="198" r="9" fill="#cfcfcf"/>
+                    </g>
+                    <g class="r-braco r-braco-d">
+                        <rect x="149" y="146" width="17" height="48" rx="8.5" fill="url(#r-casco)"/>
+                        <circle cx="157.5" cy="198" r="9" fill="#cfcfcf"/>
+                    </g>
+
+                    <!-- corpo -->
+                    <rect x="88" y="126" width="24" height="14" rx="4" fill="url(#r-metal)"/>
+                    <rect x="54" y="136" width="92" height="74" rx="28" fill="url(#r-casco)"/>
+                    <path d="M62 150 Q100 140 138 150" stroke="#ffffff" stroke-width="3" fill="none" opacity="0.8"/>
+                    <g class="r-peito">
+                        <rect x="86" y="160" width="28" height="19" rx="7" fill="url(#r-luz)"/>
+                        <path d="M92 178 L90 186 L99 179 Z" fill="#ff8fa6"/>
+                    </g>
+
+                    <!-- cabeça -->
+                    <g class="r-cabeca">
+                        <line x1="100" y1="40" x2="100" y2="18" stroke="#c4c4c4" stroke-width="4" stroke-linecap="round"/>
+                        <circle class="r-antena" cx="100" cy="14" r="7.5" fill="url(#r-luz)"/>
+                        <rect x="24" y="66" width="16" height="36" rx="8" fill="url(#r-metal)"/>
+                        <rect x="160" y="66" width="16" height="36" rx="8" fill="url(#r-metal)"/>
+                        <rect x="34" y="36" width="132" height="96" rx="36" fill="url(#r-casco)"/>
+                        <rect x="48" y="54" width="104" height="60" rx="26" fill="url(#r-visor)"/>
+                        <path d="M60 64 Q78 58 98 60" stroke="#ffffff" stroke-width="3" fill="none" opacity="0.22" stroke-linecap="round"/>
+                        <g class="r-olhos">
+                            <rect class="r-olho" x="72" y="72" width="15" height="22" rx="7.5" fill="#ff8fa6"/>
+                            <rect class="r-olho" x="113" y="72" width="15" height="22" rx="7.5" fill="#ff8fa6"/>
+                        </g>
+                        <path class="r-boca" d="M91 102 Q100 108 109 102" stroke="#ff8fa6" stroke-width="3" fill="none" stroke-linecap="round" opacity="0.8"/>
+                    </g>
+                </svg>
+            </div>
+        </div>
+    </div>
+</div>
+
 <header class="topo">
-    <a class="marca" href="#inicio">henrique<span>.maia</span></a>
+    <a class="marca" href="#inicio">henrique<span>.</span>maia</a>
     <nav>
         <a href="#sobre">Sobre</a>
         <a href="#demos">Demos</a>
@@ -39,74 +121,44 @@
 <main>
 
     <!-- ===================== INÍCIO ===================== -->
-    <section id="inicio" class="hero">
-        <div class="piso" aria-hidden="true"></div>
+    <section id="inicio" class="hero" data-robo-fala="Oi! Desce comigo?">
         <div class="hero-conteudo">
-        <p class="rotulo">Henrique Maia, desenvolvedor de chatbots</p>
-        <h1 id="titulo">Bots que resolvem o problema do cliente sem fila de espera.</h1>
-        <p class="hero-texto">
-            Eu crio e mantenho bots de atendimento e de vendas no WhatsApp. O bot entende o que a pessoa quer,
-            busca a informação no sistema da empresa e resolve ali mesmo. Quando precisa, passa para um atendente.
-        </p>
-        <div class="hero-acoes">
-            <a class="botao botao-cheio" href="#demos">Testar as demos</a>
-            <a class="botao" href="https://www.linkedin.com/in/henriquemaiadev/" target="_blank" rel="noopener">Falar comigo</a>
-        </div>
-        <p class="digitando" aria-hidden="true"><span id="digitando"></span><span class="cursor">▍</span></p>
+            <p class="rotulo">Henrique Maia</p>
+            <h1 id="titulo">Bots que atendem de verdade.</h1>
+            <p class="hero-texto">Desenvolvedor de chatbots na <strong>plataforma Blip</strong>. Faço bots de atendimento e de vendas para o WhatsApp.</p>
+            <div class="hero-acoes">
+                <a class="botao botao-cheio" href="#demos">Testar uma demo</a>
+                <a class="botao" href="https://www.linkedin.com/in/henriquemaiadev/" target="_blank" rel="noopener">Falar comigo</a>
+            </div>
         </div>
         <a class="rolar-dica" href="#sobre" aria-label="Descer para o conteúdo"></a>
     </section>
 
     <!-- ===================== SOBRE ===================== -->
-    <section id="sobre" class="secao folha" data-camada>
-        <div class="secao-cabeca">
-            <h2>O que eu faço</h2>
-        </div>
-
-        <div class="sobre-grade">
-            <div class="cartoes">
-                <article class="cartao">
-                    <h3>Fluxos de conversa</h3>
-                    <p>Menus, perguntas, validação do que o cliente digita e transbordo para atendente humano.</p>
-                </article>
-                <article class="cartao">
-                    <h3>JavaScript</h3>
-                    <p>Os scripts por trás do bot: regras de negócio, tratamento de dados e mensagens montadas na hora.</p>
-                </article>
-                <article class="cartao">
-                    <h3>Integração com APIs</h3>
-                    <p>Consulta de pedido, cadastro, rastreio de entrega, envio de código de verificação.</p>
-                </article>
-                <article class="cartao">
-                    <h3>WhatsApp Flows</h3>
-                    <p>Formulários dentro do WhatsApp, montados a partir do design das telas e validados antes de subir.</p>
-                </article>
+    <section id="sobre" class="secao folha" data-camada data-robo-fala="Peguei o perfil dele!">
+        <div class="sobre">
+            <div class="sobre-texto">
+                <h2>Sobre mim</h2>
+                <p>
+                    Trabalho com a <strong>plataforma Blip</strong> todo dia: desenho a jornada, monto os blocos,
+                    escrevo os scripts e ligo o bot aos sistemas da empresa.
+                </p>
+                <p>
+                    Já fiz bots para varejo, saúde e e-commerce. O que eu mais gosto é ver o cliente resolver
+                    o problema dele sem precisar esperar na fila.
+                </p>
+                <p class="sobre-dica">Abra as chaves do objeto para ver os detalhes.</p>
             </div>
 
-            <pre class="codigo"><code><span class="c-k">const</span> henrique = {
-    cargo: <span class="c-s">"Chatbot Developer"</span>,
-    linguagens: [<span class="c-s">"JavaScript"</span>, <span class="c-s">"HTML"</span>, <span class="c-s">"CSS"</span>],
-    ferramentas: [<span class="c-s">"PowerShell"</span>, <span class="c-s">"Git"</span>, <span class="c-s">"Postman"</span>],
-    integracoes: [<span class="c-s">"APIs REST"</span>, <span class="c-s">"JSON"</span>, <span class="c-s">"Webhooks"</span>],
-    plataformas: [<span class="c-s">"Blip"</span>, <span class="c-s">"WhatsApp"</span>],
-    setores: [<span class="c-s">"varejo"</span>, <span class="c-s">"saúde"</span>, <span class="c-s">"e-commerce"</span>],
-    foco: <span class="c-s">"automação de atendimento"</span>
-};</code></pre>
+            <div class="perfil" id="perfil" aria-label="Meu perfil em forma de objeto JavaScript"></div>
         </div>
-
-        <ol class="processo" aria-label="Como eu trabalho">
-            <li><span>01</span><strong>Entender</strong>O que o cliente final precisa resolver e onde a informação mora.</li>
-            <li><span>02</span><strong>Desenhar</strong>A jornada: caminhos, exceções e quando chamar uma pessoa.</li>
-            <li><span>03</span><strong>Construir</strong>Blocos, scripts e integrações, seguindo o padrão do time.</li>
-            <li><span>04</span><strong>Testar e publicar</strong>Testo os caminhos, guardo evidência e publico com backup.</li>
-        </ol>
     </section>
 
     <!-- ===================== DEMOS ===================== -->
-    <section id="demos" class="secao">
+    <section id="demos" class="secao" data-robo-fala="Testa aí, eu espero.">
         <div class="secao-cabeca" data-camada>
             <h2>Teste aqui mesmo</h2>
-            <p class="secao-texto">Empresa e dados fictícios. Tudo roda no seu navegador, nada é enviado para lugar nenhum.</p>
+            <p class="secao-texto">Duas demos com uma empresa fictícia. Funcionam no seu navegador e nada é enviado para lugar nenhum.</p>
         </div>
 
         <!-- Demo 1: chat -->
@@ -114,9 +166,8 @@
             <div class="demo-info">
                 <h3>Atendimento de uma loja</h3>
                 <p>
-                    Consulta de pedido com validação de CPF, troca de produto e transbordo. Use os botões ou escreva do seu jeito
-                    (ex.: <em>"cadê meu pedido?"</em>). Do lado, você vê o que acontece por trás: em que bloco a conversa está,
-                    a intenção entendida e as chamadas de API.
+                    Consulte um pedido, peça uma troca ou chame um atendente. Use os botões ou escreva do seu jeito,
+                    como <em>"cadê meu pedido?"</em>. Ao lado, você vê por onde a conversa passa.
                 </p>
             </div>
 
@@ -128,23 +179,23 @@
                             <strong>Loja Modelo</strong>
                             <small id="chat-status">online</small>
                         </div>
-                        <button class="cel-reiniciar" id="chat-reiniciar" title="Recomeçar a conversa">↺</button>
+                        <button class="cel-reiniciar" id="chat-reiniciar" title="Recomeçar a conversa" aria-label="Recomeçar a conversa">↺</button>
                     </div>
                     <div class="cel-conversa" id="chat-conversa"></div>
                     <div class="cel-sugestoes" id="chat-sugestoes"></div>
                     <form class="cel-entrada" id="chat-form" autocomplete="off">
-                        <input id="chat-input" type="text" placeholder="Mensagem" maxlength="120">
+                        <input id="chat-input" type="text" placeholder="Mensagem" maxlength="120" aria-label="Mensagem para o bot">
                         <button type="submit" aria-label="Enviar">➤</button>
                     </form>
                 </div>
 
                 <div class="bastidor">
                     <div class="bastidor-bloco">
-                        <p class="bastidor-titulo">fluxo</p>
+                        <p class="bastidor-titulo">Por onde a conversa passou</p>
                         <svg id="mapa" viewBox="0 0 560 330" role="img" aria-label="Mapa do fluxo do bot"></svg>
                     </div>
                     <div class="bastidor-bloco">
-                        <p class="bastidor-titulo">log <button class="limpar" id="log-limpar">limpar</button></p>
+                        <p class="bastidor-titulo">O que o bot fez <button class="limpar" id="log-limpar">limpar</button></p>
                         <div class="log" id="log"></div>
                     </div>
                 </div>
@@ -156,8 +207,8 @@
             <div class="demo-info">
                 <h3>Agendamento com WhatsApp Flow</h3>
                 <p>
-                    Um formulário que abre dentro do WhatsApp. As telas são desenhadas a partir de um <strong>Flow JSON</strong>
-                    (o mesmo formato que a Meta usa): ao lado, você vê o JSON da tela aberta e, no fim, o que volta para o bot.
+                    Um formulário que abre dentro do próprio WhatsApp, sem link e sem app. Preencha e veja ao lado
+                    o resumo que chega pronto para o atendimento.
                 </p>
             </div>
 
@@ -169,12 +220,12 @@
                             <strong>Clima Fácil Ar-condicionado</strong>
                             <small>online</small>
                         </div>
-                        <button class="cel-reiniciar" id="flow-reiniciar" title="Recomeçar">↺</button>
+                        <button class="cel-reiniciar" id="flow-reiniciar" title="Recomeçar" aria-label="Recomeçar">↺</button>
                     </div>
                     <div class="cel-conversa" id="flow-conversa"></div>
                     <div class="flow-folha" id="flow-folha" hidden>
                         <div class="flow-cabeca">
-                            <button id="flow-voltar" aria-label="Voltar">✕</button>
+                            <button id="flow-voltar" aria-label="Fechar">✕</button>
                             <strong id="flow-titulo"></strong>
                             <span></span>
                         </div>
@@ -184,13 +235,15 @@
                 </div>
 
                 <div class="bastidor">
-                    <div class="bastidor-bloco bastidor-json">
-                        <div class="abas">
-                            <button class="aba ativa" data-aba="tela">tela atual</button>
-                            <button class="aba" data-aba="flow">flow completo</button>
-                            <button class="aba" data-aba="resposta">resposta para o bot</button>
-                        </div>
-                        <pre class="json" id="flow-json"></pre>
+                    <div class="bastidor-bloco resumo" id="resumo">
+                        <p class="bastidor-titulo">O que chega para o atendimento</p>
+                        <ol class="etapas" id="etapas" aria-label="Telas do formulário">
+                            <li>Serviço</li>
+                            <li>Dia e nome</li>
+                            <li>Confirmar</li>
+                        </ol>
+                        <dl class="ficha" id="ficha"></dl>
+                        <p class="resumo-nota" id="resumo-nota">Toque em <strong>Agendar visita</strong> no celular para começar.</p>
                     </div>
                 </div>
             </div>
@@ -198,37 +251,24 @@
     </section>
 
     <!-- ===================== AUTOMAÇÃO ===================== -->
-    <section id="automacao" class="secao folha" data-camada>
-        <div class="secao-cabeca">
-            <h2>Ferramentas que eu fiz para o dia a dia</h2>
-            <p class="secao-texto">Trabalho repetitivo vira script. Estas rodam no meu fluxo de trabalho hoje.</p>
+    <section id="automacao" class="secao" data-robo-fala="Isso aqui roda sozinho.">
+        <div class="secao-cabeca" data-camada>
+            <h2>Automação do dia a dia</h2>
+            <p class="secao-texto">Trabalho repetitivo vira script. Escolha uma tarefa e veja uma simulação do que acontece.</p>
         </div>
-        <div class="cartoes cartoes-4">
-            <article class="cartao">
-                <p class="cartao-tag">PowerShell e API</p>
-                <h3>Publicação de fluxos</h3>
-                <p>Baixa o fluxo do bot, faz backup, aplica a alteração e publica. Antes de gravar, confere se tem alguém editando o fluxo.</p>
-            </article>
-            <article class="cartao">
-                <p class="cartao-tag">Flow JSON</p>
-                <h3>Flows a partir do design</h3>
-                <p>Lê o protótipo das telas e monta o Flow JSON já conferido com as regras da Meta, pronto para colar no editor.</p>
-            </article>
-            <article class="cartao">
-                <p class="cartao-tag">PowerShell e JSON</p>
-                <h3>Migração de padrão</h3>
-                <p>Converte fluxos antigos para a versão nova do padrão do time, bloco por bloco, sem refazer na mão.</p>
-            </article>
-            <article class="cartao">
-                <p class="cartao-tag">Testes</p>
-                <h3>Evidência de teste</h3>
-                <p>Prints da conversa em formato de celular e transcrição de áudio, prontos para anexar na tarefa.</p>
-            </article>
+
+        <div class="terminal" data-camada>
+            <div class="terminal-barra">
+                <span></span><span></span><span></span>
+                <p>simulação</p>
+            </div>
+            <div class="terminal-tarefas" id="tarefas" role="group" aria-label="Tarefas"></div>
+            <div class="terminal-tela" id="terminal" aria-live="polite"></div>
         </div>
     </section>
 
     <!-- ===================== PROJETOS ===================== -->
-    <section id="projetos" class="secao folha" data-camada>
+    <section id="projetos" class="secao folha" data-camada data-robo-fala="Ele faz site também!">
         <div class="secao-cabeca">
             <h2>Sites que eu fiz</h2>
         </div>
@@ -238,9 +278,12 @@
                     <span></span><span></span><span></span>
                     <p>henriquemaiadev.github.io/DrinkeirasWeb</p>
                 </div>
+                <div class="projeto-previa">
+                    <iframe src="https://henriquemaiadev.github.io/DrinkeirasWeb/" title="Prévia do site Drinkeiras" loading="lazy" tabindex="-1" aria-hidden="true"></iframe>
+                </div>
                 <div class="projeto-corpo">
                     <h3>Drinkeiras</h3>
-                    <p>Site de um serviço de bartenders para eventos. O formulário de contato monta a mensagem e abre direto no WhatsApp.</p>
+                    <p>Serviço de bartenders para eventos. O formulário de contato monta a mensagem e abre direto no WhatsApp.</p>
                     <span class="projeto-link">Abrir o site</span>
                 </div>
             </a>
@@ -248,6 +291,9 @@
                 <div class="projeto-janela">
                     <span></span><span></span><span></span>
                     <p>henriquemaiadev.github.io/Larissa-Torres-WEB</p>
+                </div>
+                <div class="projeto-previa">
+                    <iframe src="https://henriquemaiadev.github.io/Larissa-Torres-WEB/" title="Prévia do site Larissa Torres" loading="lazy" tabindex="-1" aria-hidden="true"></iframe>
                 </div>
                 <div class="projeto-corpo">
                     <h3>Larissa Torres</h3>
@@ -259,11 +305,11 @@
     </section>
 
     <!-- ===================== CONTATO ===================== -->
-    <section id="contato" class="secao contato">
+    <section id="contato" class="secao contato" data-robo-fala="Chama ele no LinkedIn!">
         <div data-camada>
-        <h2>Vamos conversar?</h2>
-        <p class="secao-texto">O jeito mais rápido de falar comigo é pelo LinkedIn.</p>
-        <a class="botao botao-cheio" href="https://www.linkedin.com/in/henriquemaiadev/" target="_blank" rel="noopener">Abrir meu LinkedIn</a>
+            <h2>Vamos conversar?</h2>
+            <p class="secao-texto">O jeito mais rápido de falar comigo é pelo LinkedIn.</p>
+            <a class="botao botao-cheio" href="https://www.linkedin.com/in/henriquemaiadev/" target="_blank" rel="noopener">Abrir meu LinkedIn</a>
         </div>
     </section>
 
@@ -276,7 +322,8 @@
 
 <script src="js/chat.js"></script>
 <script src="js/flow.js"></script>
-<script src="js/site.js"></script>
+<script src="js/secoes.js"></script>
 <script src="js/profundidade.js"></script>
+<script src="js/robo.js"></script>
 </body>
 </html>

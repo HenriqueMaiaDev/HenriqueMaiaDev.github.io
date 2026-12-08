@@ -135,6 +135,7 @@
     window.addEventListener("resize", reposicionar);
     window.addEventListener("load", reposicionar);
     if (document.fonts) document.fonts.ready.then(reposicionar);
+    if (window.ResizeObserver) new ResizeObserver(reposicionar).observe(document.body);
     reposicionar();
 
     // ---------- inclinação 3D nos cartões de projeto (só com mouse) ----------
