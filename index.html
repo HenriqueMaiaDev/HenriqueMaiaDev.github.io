@@ -3,17 +3,27 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Henrique Maia · Desenvolvedor de chatbots</title>
+    <title>Henrique Maia, desenvolvedor de chatbots</title>
     <meta name="description" content="Desenvolvedor de chatbots: fluxos de conversa, JavaScript, integração com APIs e WhatsApp Flows. Demos interativas.">
-    <meta property="og:title" content="Henrique Maia · Desenvolvedor de chatbots">
+    <meta property="og:title" content="Henrique Maia, desenvolvedor de chatbots">
     <meta property="og:description" content="Fluxos de conversa, JavaScript, APIs e WhatsApp Flows. Teste as demos no navegador.">
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230d0d0d'/><text x='16' y='22' font-family='monospace' font-size='15' fill='white' text-anchor='middle'>HM</text></svg>">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,500..800&family=Fira+Code:wght@400;500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
+
+<div class="ceu" aria-hidden="true">
+    <div class="estrelas"></div>
+    <div class="estrelas perto"></div>
+    <span class="nebulosa n1"></span>
+    <span class="nebulosa n2"></span>
+    <span class="nebulosa n3"></span>
+    <span class="nebulosa n4"></span>
+    <div class="grao"></div>
+</div>
 
 <header class="topo">
     <a class="marca" href="#inicio">henrique<span>.maia</span></a>
@@ -30,8 +40,10 @@
 
     <!-- ===================== INÍCIO ===================== -->
     <section id="inicio" class="hero">
-        <p class="rotulo">// desenvolvedor de chatbots</p>
-        <h1>Bots que resolvem o problema do cliente <span class="sublinhado">sem fila de espera</span>.</h1>
+        <div class="piso" aria-hidden="true"></div>
+        <div class="hero-conteudo">
+        <p class="rotulo">Henrique Maia, desenvolvedor de chatbots</p>
+        <h1 id="titulo">Bots que resolvem o problema do cliente sem fila de espera.</h1>
         <p class="hero-texto">
             Eu crio e mantenho bots de atendimento e de vendas no WhatsApp. O bot entende o que a pessoa quer,
             busca a informação no sistema da empresa e resolve ali mesmo. Quando precisa, passa para um atendente.
@@ -41,12 +53,13 @@
             <a class="botao" href="https://www.linkedin.com/in/henriquemaiadev/" target="_blank" rel="noopener">Falar comigo</a>
         </div>
         <p class="digitando" aria-hidden="true"><span id="digitando"></span><span class="cursor">▍</span></p>
+        </div>
+        <a class="rolar-dica" href="#sobre" aria-label="Descer para o conteúdo"></a>
     </section>
 
     <!-- ===================== SOBRE ===================== -->
-    <section id="sobre" class="secao">
+    <section id="sobre" class="secao folha" data-camada>
         <div class="secao-cabeca">
-            <p class="rotulo">// sobre</p>
             <h2>O que eu faço</h2>
         </div>
 
@@ -81,7 +94,7 @@
 };</code></pre>
         </div>
 
-        <ol class="processo">
+        <ol class="processo" aria-label="Como eu trabalho">
             <li><span>01</span><strong>Entender</strong>O que o cliente final precisa resolver e onde a informação mora.</li>
             <li><span>02</span><strong>Desenhar</strong>A jornada: caminhos, exceções e quando chamar uma pessoa.</li>
             <li><span>03</span><strong>Construir</strong>Blocos, scripts e integrações, seguindo o padrão do time.</li>
@@ -91,16 +104,15 @@
 
     <!-- ===================== DEMOS ===================== -->
     <section id="demos" class="secao">
-        <div class="secao-cabeca">
-            <p class="rotulo">// demos</p>
+        <div class="secao-cabeca" data-camada>
             <h2>Teste aqui mesmo</h2>
             <p class="secao-texto">Empresa e dados fictícios. Tudo roda no seu navegador, nada é enviado para lugar nenhum.</p>
         </div>
 
         <!-- Demo 1: chat -->
-        <div class="demo">
+        <div class="demo" data-camada>
             <div class="demo-info">
-                <h3>1. Atendimento de uma loja</h3>
+                <h3>Atendimento de uma loja</h3>
                 <p>
                     Consulta de pedido com validação de CPF, troca de produto e transbordo. Use os botões ou escreva do seu jeito
                     (ex.: <em>"cadê meu pedido?"</em>). Do lado, você vê o que acontece por trás: em que bloco a conversa está,
@@ -140,9 +152,9 @@
         </div>
 
         <!-- Demo 2: WhatsApp Flow -->
-        <div class="demo">
+        <div class="demo" data-camada>
             <div class="demo-info">
-                <h3>2. Agendamento com WhatsApp Flow</h3>
+                <h3>Agendamento com WhatsApp Flow</h3>
                 <p>
                     Um formulário que abre dentro do WhatsApp. As telas são desenhadas a partir de um <strong>Flow JSON</strong>
                     (o mesmo formato que a Meta usa): ao lado, você vê o JSON da tela aberta e, no fim, o que volta para o bot.
@@ -186,15 +198,14 @@
     </section>
 
     <!-- ===================== AUTOMAÇÃO ===================== -->
-    <section id="automacao" class="secao">
+    <section id="automacao" class="secao folha" data-camada>
         <div class="secao-cabeca">
-            <p class="rotulo">// automação</p>
             <h2>Ferramentas que eu fiz para o dia a dia</h2>
             <p class="secao-texto">Trabalho repetitivo vira script. Estas rodam no meu fluxo de trabalho hoje.</p>
         </div>
         <div class="cartoes cartoes-4">
             <article class="cartao">
-                <p class="cartao-tag">PowerShell · API</p>
+                <p class="cartao-tag">PowerShell e API</p>
                 <h3>Publicação de fluxos</h3>
                 <p>Baixa o fluxo do bot, faz backup, aplica a alteração e publica. Antes de gravar, confere se tem alguém editando o fluxo.</p>
             </article>
@@ -204,7 +215,7 @@
                 <p>Lê o protótipo das telas e monta o Flow JSON já conferido com as regras da Meta, pronto para colar no editor.</p>
             </article>
             <article class="cartao">
-                <p class="cartao-tag">PowerShell · JSON</p>
+                <p class="cartao-tag">PowerShell e JSON</p>
                 <h3>Migração de padrão</h3>
                 <p>Converte fluxos antigos para a versão nova do padrão do time, bloco por bloco, sem refazer na mão.</p>
             </article>
@@ -217,13 +228,12 @@
     </section>
 
     <!-- ===================== PROJETOS ===================== -->
-    <section id="projetos" class="secao">
+    <section id="projetos" class="secao folha" data-camada>
         <div class="secao-cabeca">
-            <p class="rotulo">// projetos web</p>
-            <h2>Sites</h2>
+            <h2>Sites que eu fiz</h2>
         </div>
         <div class="projetos">
-            <a class="projeto" href="https://henriquemaiadev.github.io/DrinkeirasWeb/" target="_blank" rel="noopener">
+            <a class="projeto inclina" href="https://henriquemaiadev.github.io/DrinkeirasWeb/" target="_blank" rel="noopener">
                 <div class="projeto-janela">
                     <span></span><span></span><span></span>
                     <p>henriquemaiadev.github.io/DrinkeirasWeb</p>
@@ -231,10 +241,10 @@
                 <div class="projeto-corpo">
                     <h3>Drinkeiras</h3>
                     <p>Site de um serviço de bartenders para eventos. O formulário de contato monta a mensagem e abre direto no WhatsApp.</p>
-                    <span class="projeto-link">abrir site →</span>
+                    <span class="projeto-link">Abrir o site</span>
                 </div>
             </a>
-            <a class="projeto" href="https://henriquemaiadev.github.io/Larissa-Torres-WEB/" target="_blank" rel="noopener">
+            <a class="projeto inclina" href="https://henriquemaiadev.github.io/Larissa-Torres-WEB/" target="_blank" rel="noopener">
                 <div class="projeto-janela">
                     <span></span><span></span><span></span>
                     <p>henriquemaiadev.github.io/Larissa-Torres-WEB</p>
@@ -242,7 +252,7 @@
                 <div class="projeto-corpo">
                     <h3>Larissa Torres</h3>
                     <p>Site de apresentação para uma terapeuta: quem é, como funciona o atendimento e como agendar.</p>
-                    <span class="projeto-link">abrir site →</span>
+                    <span class="projeto-link">Abrir o site</span>
                 </div>
             </a>
         </div>
@@ -250,21 +260,23 @@
 
     <!-- ===================== CONTATO ===================== -->
     <section id="contato" class="secao contato">
-        <p class="rotulo">// contato</p>
+        <div data-camada>
         <h2>Vamos conversar?</h2>
         <p class="secao-texto">O jeito mais rápido de falar comigo é pelo LinkedIn.</p>
-        <a class="botao botao-cheio" href="https://www.linkedin.com/in/henriquemaiadev/" target="_blank" rel="noopener">Abrir LinkedIn</a>
+        <a class="botao botao-cheio" href="https://www.linkedin.com/in/henriquemaiadev/" target="_blank" rel="noopener">Abrir meu LinkedIn</a>
+        </div>
     </section>
 
 </main>
 
 <footer class="rodape">
-    <p>Henrique Maia · feito à mão com HTML, CSS e JavaScript</p>
+    <p>Henrique Maia. Feito à mão com HTML, CSS e JavaScript.</p>
     <a href="https://github.com/HenriqueMaiaDev" target="_blank" rel="noopener">github.com/HenriqueMaiaDev</a>
 </footer>
 
 <script src="js/chat.js"></script>
 <script src="js/flow.js"></script>
 <script src="js/site.js"></script>
+<script src="js/profundidade.js"></script>
 </body>
 </html>

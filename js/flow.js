@@ -361,7 +361,7 @@
             executarAcao(c["on-click-action"]);
         });
         const aviso = document.createElement("small");
-        aviso.textContent = "Gerenciado pela empresa · demo";
+        aviso.textContent = "Gerenciado pela empresa (demo)";
         rodape.appendChild(b);
         rodape.appendChild(aviso);
     }
