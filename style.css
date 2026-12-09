@@ -1428,6 +1428,41 @@ input:focus-visible {
 .robo.arrastado .r-braco-d { animation: none; transform: rotate(-150deg); }
 .robo.arrastado .robo-flutua { animation-play-state: paused; }
 
+/* ---------- Bit em 3D (js/bit3d.js) ----------
+   O canvas fica centrado no robô, maior que o SVG para caber anéis,
+   braços levantados e a chama. Quando o 3D fica pronto, o SVG some. */
+.robo-3d {
+    position: absolute;
+    left: -120px;
+    top: -105px;
+    width: 440px;
+    height: 520px;
+    z-index: 2;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity .5s, transform .35s var(--mola);
+    filter: drop-shadow(0 30px 30px rgba(0, 0, 0, 0.55));
+}
+.bit-3d .robo-3d { opacity: 1; }
+.bit-3d .robo-svg { opacity: 0; transition: opacity .5s, transform .35s var(--mola); }
+.bit-3d .orbita { display: none; }
+.robo-alvo:hover ~ .robo-3d { transform: scale(1.04); }
+/* com 3D, a chegada e o pulo não giram no plano: quem gira é o modelo */
+.bit-3d-vem .robo-entrada { animation-name: chegar-3d; }
+.bit-3d-vem .robo.chegou .robo-entrada { animation-name: none; }
+.bit-3d-vem .robo.chegou .robo-entrada.pulo { animation-name: pulo-3d; }
+@keyframes chegar-3d {
+    0%   { transform: translate(340px, -620px) scale(0.3); opacity: 0; }
+    40%  { opacity: 1; }
+    100% { transform: none; }
+}
+@keyframes pulo-3d {
+    0%   { transform: none; }
+    35%  { transform: translateY(-46px) scale(1.08); }
+    70%  { transform: translateY(6px) scale(0.96); }
+    100% { transform: none; }
+}
+
 /* =========================================================
    CHAT COM O BIT
    ========================================================= */

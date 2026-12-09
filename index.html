@@ -12,6 +12,21 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,500..800&family=Fira+Code:wght@400;500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
+    <!-- Bit em 3D: Three.js pelo CDN, com conferência de integridade. Sem WebGL, fica o SVG. -->
+    <script type="importmap">
+    {
+        "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js" },
+        "integrity": { "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js": "sha384-IDC7sAMAIMB/TZ6dgKKPPAKZ2bXXXP8+FBMBC8cU319eBhKITx+PaalhfDkDNH28" }
+    }
+    </script>
+    <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js" integrity="sha384-IDC7sAMAIMB/TZ6dgKKPPAKZ2bXXXP8+FBMBC8cU319eBhKITx+PaalhfDkDNH28" crossorigin="anonymous">
+    <script>
+        // avisa cedo que o 3D vem, para a chegada do Bit já não girar no plano
+        if (window.WebGLRenderingContext && !/[?&]bit=2d/.test(location.search) &&
+            window.HTMLScriptElement && HTMLScriptElement.supports && HTMLScriptElement.supports("importmap")) {
+            document.documentElement.classList.add("bit-3d-vem");
+        }
+    </script>
 </head>
 <body>
 
@@ -663,5 +678,6 @@
 <script src="js/comunicacao.js"></script>
 <script src="js/som.js"></script>
 <script src="js/pedido.js"></script>
+<script type="module" src="js/bit3d.js"></script>
 </body>
 </html>
