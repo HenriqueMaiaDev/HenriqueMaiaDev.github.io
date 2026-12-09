@@ -216,125 +216,140 @@
     <section id="nasce" class="nasce" data-robo-fala="Agora eu monto um!" aria-labelledby="nasce-titulo">
         <div class="nasce-palco">
             <div class="nasce-cabeca">
-                <div>
-                    <h2 id="nasce-titulo">Como um bot nasce</h2>
-                    <p class="nasce-dica">Continue rolando. O fluxo se monta na sua frente.</p>
-                </div>
-                <p class="nasce-contador" aria-hidden="true"><span id="nasce-atual">01</span> / 06</p>
+                <h2 id="nasce-titulo">Como um bot nasce</h2>
+                <p class="nasce-dica">Role devagar. Cada etapa se monta na sua frente.</p>
             </div>
 
             <div class="nasce-janela" id="nasce-janela">
                 <div class="nasce-trilho" id="nasce-trilho">
-                    <svg class="nasce-fios" id="nasce-fios" aria-hidden="true"></svg>
 
-                    <article class="passo">
-                        <div class="bloco">
-                            <div class="bloco-topo"><span class="bloco-icone">▶</span><strong>Início</strong><small>entrada</small></div>
-                            <div class="bloco-corpo">
-                                <p class="b-msg b-cliente" style="--i:0">cadê meu bolo?</p>
-                                <p class="b-nota" style="--i:1">mensagem que o cliente manda</p>
-                            </div>
+                    <!-- 01 -->
+                    <article class="cena" data-fala="Primeiro, ouvir.">
+                        <div class="cena-texto">
+                            <span class="cena-num">01</span>
+                            <h3>Primeiro, eu escuto.</h3>
+                            <p>Leio o que os clientes mais perguntam. Quase sempre é a mesma coisa.</p>
                         </div>
-                        <div class="passo-texto">
-                            <span class="passo-num">01</span>
-                            <h3>Escutar primeiro</h3>
-                            <p>Antes de qualquer bloco, eu leio o que as pessoas mais perguntam. Numa confeitaria, quase sempre começa com "cadê meu bolo?".</p>
+                        <div class="cena-visual v-bolhas">
+                            <p class="vb" data-em="0" style="--r:-3deg">cadê meu bolo?</p>
+                            <p class="vb" data-em=".14" style="--r:2deg">tem de cenoura?</p>
+                            <p class="vb" data-em=".28" style="--r:-1deg">entrega no sábado?</p>
+                            <p class="vb" data-em=".42" style="--r:3deg">quanto é o de chocolate?</p>
+                            <p class="vb vb-grita" data-em=".56" style="--r:-2deg">cadê meu bolo???</p>
+                            <p class="v-carimbo" data-em=".74">as mesmas 3 dúvidas, todo dia</p>
                         </div>
                     </article>
 
-                    <article class="passo">
-                        <div class="bloco">
-                            <div class="bloco-topo"><span class="bloco-icone">≡</span><strong>Menu</strong><small>botões</small></div>
-                            <div class="bloco-corpo">
-                                <p class="b-msg" style="--i:0">Como posso te ajudar?</p>
-                                <div class="b-botoes">
-                                    <span style="--i:1">Ver sabores</span>
-                                    <span style="--i:2">Acompanhar encomenda</span>
-                                    <span style="--i:3">Falar com atendente</span>
-                                </div>
-                            </div>
+                    <!-- 02 -->
+                    <article class="cena" data-fala="Agora o mapa!">
+                        <div class="cena-texto">
+                            <span class="cena-num">02</span>
+                            <h3>Cada dúvida vira um caminho.</h3>
+                            <p>Botões claros e nenhum caminho sem saída.</p>
                         </div>
-                        <div class="passo-texto">
-                            <span class="passo-num">02</span>
-                            <h3>Desenhar o caminho</h3>
-                            <p>Cada pergunta vira um caminho, e cada caminho precisa de uma saída. Nada de beco sem saída.</p>
+                        <div class="cena-visual v-menu">
+                            <p class="vm-bot" data-em="0">Oi! Como posso te ajudar?</p>
+                            <p class="vm-botao" data-em=".2"><span>Ver sabores</span><small>tem de cenoura? quanto é?</small></p>
+                            <p class="vm-botao" data-em=".38"><span>Acompanhar encomenda</span><small>cadê meu bolo?</small></p>
+                            <p class="vm-botao" data-em=".56"><span>Falar com atendente</span><small>todo o resto</small></p>
                         </div>
                     </article>
 
-                    <article class="passo">
-                        <div class="bloco">
-                            <div class="bloco-topo"><span class="bloco-icone">?</span><strong>Pedir CPF</strong><small>pergunta</small></div>
-                            <div class="bloco-corpo">
-                                <p class="b-msg" style="--i:0">Me manda o CPF de quem fez a encomenda.</p>
-                                <p class="b-espera" style="--i:1"><i></i>aguardando resposta → <b>cpf</b></p>
-                            </div>
+                    <!-- 03 -->
+                    <article class="cena" data-fala="Bloco por bloco...">
+                        <div class="cena-texto">
+                            <span class="cena-num">03</span>
+                            <h3>Monto tudo na Blip.</h3>
+                            <p>Bloco por bloco, cada um com uma função.</p>
                         </div>
-                        <div class="passo-texto">
-                            <span class="passo-num">03</span>
-                            <h3>Montar na Blip</h3>
-                            <p>Os caminhos viram blocos na plataforma Blip: mensagens, botões e perguntas que esperam a resposta da pessoa.</p>
-                        </div>
-                    </article>
-
-                    <article class="passo">
-                        <div class="bloco">
-                            <div class="bloco-topo"><span class="bloco-icone">{ }</span><strong>Consultar encomenda</strong><small>script + API</small></div>
-                            <div class="bloco-corpo">
-                                <p class="b-codigo" style="--i:0">validarCpf(cpf) <b>ok</b></p>
-                                <p class="b-codigo" style="--i:1">GET /encomendas <b>200</b></p>
-                                <p class="b-msg" style="--i:2">Seu bolo saiu para entrega.</p>
-                            </div>
-                        </div>
-                        <div class="passo-texto">
-                            <span class="passo-num">04</span>
-                            <h3>Ligar nos sistemas</h3>
-                            <p>Um script confere o CPF e pergunta ao sistema da confeitaria onde a encomenda está. A resposta chega em segundos.</p>
+                        <div class="cena-visual v-mapa">
+                            <svg viewBox="0 0 520 330" aria-hidden="true">
+                                <path data-em=".16" d="M150 165 C175 165 175 165 200 165"/>
+                                <path data-em=".34" d="M330 165 C350 165 350 60 370 60"/>
+                                <path data-em=".44" d="M330 165 C350 165 350 165 370 165"/>
+                                <path data-em=".54" d="M330 165 C350 165 350 270 370 270"/>
+                            </svg>
+                            <span class="vbl" data-em="0" style="left:4%;top:41%">Início</span>
+                            <span class="vbl" data-em=".2" style="left:38.5%;top:41%">Menu</span>
+                            <span class="vbl" data-em=".4" style="left:71%;top:9%">Sabores</span>
+                            <span class="vbl" data-em=".5" style="left:71%;top:41%">Encomenda</span>
+                            <span class="vbl" data-em=".6" style="left:71%;top:73%">Atendente</span>
                         </div>
                     </article>
 
-                    <article class="passo">
-                        <div class="bloco">
-                            <div class="bloco-topo"><span class="bloco-icone">↗</span><strong>Atendente</strong><small>transbordo</small></div>
-                            <div class="bloco-corpo">
-                                <p class="b-nota" style="--i:0">não entendeu 2 vezes</p>
-                                <p class="b-msg" style="--i:1">Vou te passar para alguém da equipe.</p>
-                                <p class="b-espera" style="--i:2"><i></i>fila → <b>atendimento geral</b></p>
-                            </div>
+                    <!-- 04 -->
+                    <article class="cena" data-fala="Plugando no sistema!">
+                        <div class="cena-texto">
+                            <span class="cena-num">04</span>
+                            <h3>Ligo no sistema da loja.</h3>
+                            <p>O bot consulta a encomenda sozinho e responde em segundos.</p>
                         </div>
-                        <div class="passo-texto">
-                            <span class="passo-num">05</span>
-                            <h3>Saber a hora de parar</h3>
-                            <p>Se o bot não entende duas vezes, ele chama uma pessoa. Bot bom não prende ninguém num loop.</p>
+                        <div class="cena-visual v-rastreio">
+                            <p class="vb vb-dir" data-em="0">cadê meu bolo?</p>
+                            <p class="vr-busca" data-em=".16"><i></i>consultando o sistema da loja</p>
+                            <div class="vr-cartao" data-em=".3">
+                                <p class="vr-titulo">Encomenda 2041 <span>bolo de chocolate</span></p>
+                                <ol class="vr-etapas">
+                                    <li data-em=".42">Pedido feito</li>
+                                    <li data-em=".56">Saiu do forno</li>
+                                    <li data-em=".7">Saiu para entrega</li>
+                                </ol>
+                            </div>
                         </div>
                     </article>
 
-                    <article class="passo">
-                        <div class="bloco">
-                            <div class="bloco-topo"><span class="bloco-icone">✓</span><strong>No ar</strong><small>relatório</small></div>
-                            <div class="bloco-corpo">
-                                <div class="b-barras">
-                                    <p style="--i:0; --v:0.56"><span>ver sabores</span><i></i></p>
-                                    <p style="--i:1; --v:0.32"><span>acompanhar encomenda</span><i></i></p>
-                                    <p style="--i:2; --v:0.12"><span>atendente</span><i></i></p>
-                                </div>
-                            </div>
+                    <!-- 05 -->
+                    <article class="cena" data-fala="Sem loop: chama gente!">
+                        <div class="cena-texto">
+                            <span class="cena-num">05</span>
+                            <h3>Se travar, chama uma pessoa.</h3>
+                            <p>Não entendeu duas vezes? Passa para alguém da equipe. Ninguém fica preso.</p>
                         </div>
-                        <div class="passo-texto">
-                            <span class="passo-num">06</span>
-                            <h3>Publicar e medir</h3>
-                            <p>Testo no WhatsApp, publico e acompanho o que as pessoas mais escolhem. O número diz onde melhorar.</p>
+                        <div class="cena-visual v-conversa">
+                            <p class="vb vb-dir" data-em="0">quero um bolo em formato de dinossauro</p>
+                            <p class="vm-bot" data-em=".16">Não entendi. Pode escolher uma das opções?</p>
+                            <p class="vb vb-dir" data-em=".32">DINOSSAURO</p>
+                            <p class="vm-bot" data-em=".48">Vou te passar para a Ana, da equipe. Ela resolve.</p>
+                            <p class="vc-entrou" data-em=".66"><span>A</span>Ana entrou na conversa</p>
                         </div>
                     </article>
 
-                    <article class="passo passo-final">
-                        <div class="passo-texto">
+                    <!-- 06 -->
+                    <article class="cena" data-fala="No ar!">
+                        <div class="cena-texto">
+                            <span class="cena-num">06</span>
+                            <h3>Publico e acompanho.</h3>
+                            <p>Os números mostram o que melhorar no mês seguinte.</p>
+                        </div>
+                        <div class="cena-visual v-numeros">
+                            <p class="vn-grande" data-em="0"><b data-conta="128">0</b><span>encomendas pelo bot no mês</span></p>
+                            <div class="vn-barras">
+                                <p data-em=".3" style="--v:.56"><span>ver sabores</span><i></i><b>56%</b></p>
+                                <p data-em=".42" style="--v:.32"><span>acompanhar encomenda</span><i></i><b>32%</b></p>
+                                <p data-em=".54" style="--v:.12"><span>atendente</span><i></i><b>12%</b></p>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- fim -->
+                    <article class="cena cena-final">
+                        <div class="cena-texto">
                             <h3>Pronto. Quer ver um funcionando?</h3>
-                            <p>Esse mesmo fluxo está rodando na demo logo abaixo.</p>
+                            <p>Esse mesmo bot está logo abaixo, para você testar.</p>
                             <button class="botao botao-cheio" type="button" data-guiar="demo-loja">Testar a demo</button>
                         </div>
                     </article>
                 </div>
             </div>
+
+            <ol class="nasce-linha" id="nasce-linha" aria-hidden="true">
+                <li>Escutar</li>
+                <li>Caminhos</li>
+                <li>Blip</li>
+                <li>Sistema</li>
+                <li>Pessoa</li>
+                <li>Medir</li>
+            </ol>
         </div>
     </section>
 

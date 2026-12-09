@@ -3,14 +3,13 @@
 // 1. Letras do título: ao descer, o feixe do Bit suga uma a uma
 //    (as mais perto primeiro). Subindo, ele devolve.
 // 2. Manifesto: a frase fica presa na tela e acende palavra por palavra.
-// 3. "Como um bot nasce": a seção prende e corre na horizontal. Os blocos
-//    saem do contorno tracejado, os fios se desenham com uma mensagem
-//    viajando, e o Bit voa até cada bloco para montar.
+// 3. "Como um bot nasce": a seção prende e corre na horizontal, uma cena
+//    por tela. Cada cena se monta com a rolagem, a linha do tempo
+//    embaixo acompanha e o Bit voa até cada cena.
 // Tudo é guiado pela posição da rolagem (vai e volta junto).
 // =========================================================
 (function () {
     const semMovimento = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const SVG = "http://www.w3.org/2000/svg";
 
     function limitar(v, min, max) { return Math.max(min, Math.min(max, v)); }
     function suave(t) { return t * t * (3 - 2 * t); }
@@ -204,19 +203,31 @@
     // =====================================================
     // 3. COMO UM BOT NASCE
     // =====================================================
+    // Uma cena por tela. A câmera para em cada cena enquanto ela se
+    // monta (itens com data-em entre 0 e 1) e depois desliza para a próxima.
     const nasce = document.getElementById("nasce");
     const janela = document.getElementById("nasce-janela");
     const trilho = document.getElementById("nasce-trilho");
-    const fios = document.getElementById("nasce-fios");
-    const contador = document.getElementById("nasce-atual");
-    const passos = trilho ? Array.prototype.slice.call(trilho.querySelectorAll(".passo")) : [];
-    const blocos = passos.map(function (p) { return p.querySelector(".bloco"); }).filter(Boolean);
-    const N = blocos.length;
-    const finalTexto = passos[N] ? passos[N].querySelector(".passo-texto") : null;
-    const FALAS = [null, "Agora o mapa!", "Bloco por bloco...", "Plugando na API!", "Sem loop: chama gente!", "No ar!"];
+    const linha = document.getElementById("nasce-linha");
+    const cenas = trilho ? Array.prototype.slice.call(trilho.querySelectorAll(".cena")) : [];
+    const N = Math.max(0, cenas.length - 1); // a última é o convite para a demo
+    const marcos = linha ? Array.prototype.slice.call(linha.children) : [];
+    const PARADA = 0.58; // fração de cada trecho em que a câmera fica parada
 
-    let conexoes = [];
-    let centros = [];
+    const pecas = cenas.map(function (cena) {
+        return {
+            cena: cena,
+            visual: cena.querySelector(".cena-visual") || cena.querySelector(".cena-texto"),
+            fala: cena.getAttribute("data-fala"),
+            itens: Array.prototype.map.call(cena.querySelectorAll("[data-em]"), function (el) {
+                return { el: el, em: parseFloat(el.getAttribute("data-em")) || 0, on: false };
+            }),
+            contas: Array.prototype.map.call(cena.querySelectorAll("[data-conta]"), function (el) {
+                return { el: el, alvo: parseInt(el.getAttribute("data-conta"), 10) || 0, v: -1 };
+            })
+        };
+    });
+
     let nasceTopo = 0;
     let nasceCurso = 1;
     let nasceAtiva = false;
@@ -224,83 +235,29 @@
     let comemorou = false;
     let ultimoA = null;
 
-    function criar(tag, atributos) {
-        const el = document.createElementNS(SVG, tag);
-        Object.keys(atributos).forEach(function (k) { el.setAttribute(k, atributos[k]); });
-        return el;
-    }
-
     function medirNasce() {
         if (!nasce || !N) return;
         nasce.style.setProperty("--passos", N);
         nasceTopo = posNaPagina(nasce, null).y;
         nasceCurso = Math.max(1, nasce.offsetHeight - window.innerHeight);
-        centros = passos.map(function (p) { return p.offsetLeft + p.offsetWidth / 2; });
-
-        const largura = trilho.scrollWidth;
-        const altura = trilho.offsetHeight;
-        fios.setAttribute("width", largura);
-        fios.setAttribute("height", altura);
-        fios.setAttribute("viewBox", "0 0 " + largura + " " + altura);
-        fios.innerHTML = "";
-        conexoes = [];
-
-        for (let i = 0; i < N - 1; i++) {
-            const a = posNaPagina(blocos[i], trilho);
-            const b = posNaPagina(blocos[i + 1], trilho);
-            const x1 = a.x + blocos[i].offsetWidth;
-            const y1 = a.y + blocos[i].offsetHeight / 2;
-            const x2 = b.x;
-            const y2 = b.y + blocos[i + 1].offsetHeight / 2;
-            const meio = (x2 - x1) / 2;
-            const d = "M" + x1 + " " + y1 + " C" + (x1 + meio) + " " + y1 + " " + (x2 - meio) + " " + y2 + " " + x2 + " " + y2;
-
-            fios.appendChild(criar("path", { d: d, class: "fio-base" }));
-            const luz = criar("path", { d: d, class: "fio-luz" });
-            fios.appendChild(luz);
-            const saida = criar("circle", { cx: x1, cy: y1, r: 5, class: "fio-porta" });
-            const entrada = criar("circle", { cx: x2, cy: y2, r: 5, class: "fio-porta" });
-            const ponto = criar("circle", { cx: x1, cy: y1, r: 5.5, class: "fio-ponto" });
-            fios.appendChild(saida);
-            fios.appendChild(entrada);
-            fios.appendChild(ponto);
-
-            const comp = luz.getTotalLength();
-            luz.style.strokeDasharray = comp;
-            luz.style.strokeDashoffset = comp;
-            conexoes.push({ luz: luz, ponto: ponto, saida: saida, entrada: entrada, comp: comp, f: -1 });
-        }
         ultimoA = null;
     }
 
-    function desenharConexao(c, f) {
-        if (f === c.f) return;
-        c.f = f;
-        c.luz.style.strokeDashoffset = (c.comp * (1 - f)).toFixed(1);
-        c.saida.classList.toggle("ligada", f > 0);
-        c.entrada.classList.toggle("ligada", f >= 1);
-        if (f > 0 && f < 1) {
-            const p = c.luz.getPointAtLength(c.comp * f);
-            c.ponto.setAttribute("cx", p.x.toFixed(1));
-            c.ponto.setAttribute("cy", p.y.toFixed(1));
-            c.ponto.classList.add("viajando");
-        } else {
-            c.ponto.classList.remove("viajando");
-        }
-    }
-
-    function aplicarPasso(a) {
-        // blocos: saem do contorno quando a linha chega
-        blocos.forEach(function (bloco, k) {
-            const montado = a >= k - 0.38;
-            bloco.classList.toggle("montado", montado);
-            passos[k].classList.toggle("ativo", montado);
+    // monta a cena até o ponto t (0 a 1); volta junto se a rolagem subir
+    function montarCena(peca, t) {
+        peca.itens.forEach(function (item) {
+            const on = t > item.em;
+            if (on !== item.on) {
+                item.on = on;
+                item.el.classList.toggle("on", on);
+            }
         });
-        if (passos[N]) passos[N].classList.toggle("ativo", a >= N - 0.3);
-
-        // fios: o fio k nasce no bloco k e chega no k+1
-        conexoes.forEach(function (c, k) {
-            desenharConexao(c, Math.round(limitar((a - k - 0.08) / 0.56, 0, 1) * 1000) / 1000);
+        peca.contas.forEach(function (c) {
+            const v = Math.round(c.alvo * suave(limitar(t / 0.45, 0, 1)));
+            if (v !== c.v) {
+                c.v = v;
+                c.el.textContent = v;
+            }
         });
     }
 
@@ -311,7 +268,7 @@
         if (semMovimento) {
             if (ultimoA === null) {
                 nasce.classList.add("estatico");
-                aplicarPasso(N);
+                pecas.forEach(function (peca) { montarCena(peca, 1.01); });
                 ultimoA = N;
             }
             return;
@@ -323,25 +280,33 @@
         if (a === ultimoA) return;
         ultimoA = a;
 
-        // câmera: anda de bloco em bloco e "para" um pouco em cada um
+        // câmera: parada no começo de cada trecho, desliza no fim
         const ac = limitar(a, 0, N);
-        const i0 = Math.floor(ac);
-        const i1 = Math.min(N, i0 + 1);
-        const f = suave(limitar((ac - i0 - 0.18) / 0.64, 0, 1));
-        const x = centros[i0] + (centros[i1] - centros[i0]) * f;
-        const deslocamento = vw / 2 - x;
+        const k = Math.floor(ac);
+        const cam = k >= N ? N : k + suave(limitar((ac - k - PARADA) / (1 - PARADA), 0, 1));
+        const deslocamento = -cam * vw;
         trilho.style.transform = "translate3d(" + deslocamento.toFixed(1) + "px,0,0)";
         janela.style.backgroundPosition = deslocamento.toFixed(1) + "px 0";
 
-        aplicarPasso(a);
+        // cada cena começa a se montar enquanto ainda está chegando
+        pecas.forEach(function (peca, i) {
+            montarCena(peca, limitar((a - i + 0.3) / 0.85, 0, 1));
+        });
 
-        // bloco em destaque e contador
-        const atual = limitar(Math.floor(a + 0.38), 0, N - 1);
-        blocos.forEach(function (b, k) { b.classList.toggle("atual", k === atual && a < N - 0.3); });
-        if (contador) contador.textContent = String(Math.min(atual + 1, N)).padStart(2, "0");
+        const atual = Math.round(cam);
+        cenas.forEach(function (c, i) { c.classList.toggle("ativa", i === atual); });
 
-        // o Bit monta: muda de bloco, fala e solta o feixe
-        const novo = a >= N - 0.3 ? N : (a < -0.38 ? -1 : atual);
+        // linha do tempo embaixo
+        if (linha) {
+            linha.style.setProperty("--prog", limitar(cam / (N - 1), 0, 1).toFixed(4));
+            marcos.forEach(function (m, i) {
+                m.classList.toggle("feito", i < atual);
+                m.classList.toggle("agora", i === atual);
+            });
+        }
+
+        // o Bit acompanha: fala ao chegar numa cena nova e solta o feixe
+        const novo = a < -0.3 ? -1 : atual;
         if (novo !== indiceRobo) {
             const anterior = indiceRobo;
             indiceRobo = novo;
@@ -353,8 +318,11 @@
                         b.comemorar("Bot pronto!");
                     }
                 } else if (novo > anterior) {
-                    if (FALAS[novo]) b.falar(FALAS[novo], 2000);
-                    if (vw >= 760) b.pegar(1200);
+                    // no celular não fala: o balão cobriria o texto da cena
+                    if (vw >= 900) {
+                        if (pecas[novo].fala && novo > 0) b.falar(pecas[novo].fala, 2000);
+                        b.pegar(1200);
+                    }
                     if (window.Som) window.Som.tocar("bloco");
                 }
             }
@@ -364,17 +332,24 @@
 
     function alvoDoRobo() {
         if (!nasceAtiva || indiceRobo < 0) return null;
-        const el = indiceRobo < N ? blocos[indiceRobo] : finalTexto;
+        const peca = pecas[indiceRobo];
+        const el = peca && peca.visual;
         if (!el) return null;
         const r = el.getBoundingClientRect();
         const vw = window.innerWidth;
         const vh = window.innerHeight;
-        if (vw < 760) {
-            return { x: limitar(r.right - 26, 40, vw - 40), y: limitar(r.top - 42, 96, vh - 60), s: 0.36 };
+        if (vw < 900) {
+            // pequeno, na linha do título da seção, à direita
+            const t = document.getElementById("nasce-titulo");
+            const rt = t ? t.getBoundingClientRect() : { top: 90, height: 30 };
+            return { x: vw - 42, y: limitar(rt.top + rt.height / 2, 80, vh - 60), s: 0.3 };
+        }
+        if (indiceRobo === N) {
+            return { x: limitar(r.right + 90, 90, vw - 70), y: limitar(r.top + 40, 130, vh - 120), s: 0.6 };
         }
         return {
-            x: limitar(r.right + 86, 90, vw - 70),
-            y: limitar(r.top + Math.min(r.height / 2, 110), 130, vh - 120),
+            x: limitar(r.right + 115, 90, vw - 70),
+            y: limitar(r.top + 50, 130, vh - 140),
             s: 0.56
         };
     }
