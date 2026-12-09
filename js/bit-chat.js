@@ -108,12 +108,12 @@
             }
         },
         {
-            chaves: ["comunica", "conversa com cliente", "fala com cliente", "explica", "soft skill", "atendimento ao cliente", "status"],
+            chaves: ["comunica", "conversa com cliente", "fala com cliente", "explica", "soft skill", "atendimento ao cliente", "status", "documenta", "trabalho em equipe", "time"],
             resposta: function () {
                 return {
                     textos: [
                         "Comunicação é uma coisa que ele vem treinando de propósito. Em chatbot ela pesa tanto quanto o código.",
-                        "Ele pergunta antes de supor, explica sem jargão e manda o andamento sem ninguém precisar cobrar."
+                        "Com o cliente, ele pergunta antes de supor. Na documentação, escreve para quem chega depois. Com o time, avisa antes de virar problema."
                     ],
                     acoes: [guia("Ver como ele conversa", "comunicacao", "Olha só como ele conversa.")]
                 };

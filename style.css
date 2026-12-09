@@ -699,12 +699,12 @@ main { max-width: var(--largura); margin: 0 auto; padding: 0 24px; }
 }
 @keyframes carimbo { from { transform: scale(1.4) rotate(-6deg); opacity: 0; } }
 
-/* ---------- comunicação: conversa de exemplo ---------- */
+/* ---------- comunicação: três frentes, um exemplo visual de cada ---------- */
 .comunica { position: relative; margin-top: 140px; }
-.comunica-presa { height: calc(100vh + var(--passos, 9) * 34vh); }
+.comunica-presa { height: calc(100vh + 3 * 85vh); }
 .comunica-palco {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 470px);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 480px);
     gap: 64px;
     align-items: center;
 }
@@ -714,15 +714,53 @@ main { max-width: var(--largura); margin: 0 auto; padding: 0 24px; }
     height: 100vh;
     padding: calc(var(--topo-h, 62px) + 20px) 0 30px;
 }
-.comunica-texto h2 { margin-bottom: 4px; }
-.comunica-aviso { margin: 22px 0 0; font: 500 13px var(--mono); color: var(--texto-3); }
+.comunica-texto h2 { margin-bottom: 10px; }
+.comunica-intro { margin: 0 0 26px; color: var(--texto-2); font-size: 18px; line-height: 1.5; max-width: 460px; }
+
+/* as três frentes: grandes, a atual acesa */
+.frentes { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.frente button {
+    all: unset;
+    box-sizing: border-box;
+    width: 100%;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    column-gap: 18px;
+    padding: 12px 0 12px 18px;
+    border-left: 3px solid #2a2a2a;
+    cursor: pointer;
+    opacity: .38;
+    transition: opacity .4s, border-color .4s;
+}
+.frente button:hover { opacity: .7; }
+.frente button:focus-visible { outline: 2px solid var(--rosa); outline-offset: 4px; border-radius: 6px; }
+.frente-num { grid-row: 1 / 3; padding-top: 8px; font: 600 14px var(--mono); color: var(--rosa); }
+.frente strong {
+    font: 800 clamp(28px, 3vw, 42px)/1.1 var(--titulo);
+    font-stretch: 86%;
+    letter-spacing: -0.03em;
+}
+.frente small {
+    display: block;
+    max-height: 0;
+    overflow: hidden;
+    color: var(--texto-2);
+    font-size: 18px;
+    line-height: 1.45;
+    opacity: 0;
+    transition: max-height .5s var(--mola), opacity .4s, margin .4s;
+}
+.frente.atual button { opacity: 1; border-color: var(--rosa); }
+.frente.atual small { max-height: 80px; margin-top: 6px; opacity: 1; }
+.frente.feita button { border-color: var(--branco); }
+
 .comunica-resultado {
     margin: 34px 0 0;
     padding-left: 18px;
     border-left: 2px solid var(--rosa);
     font-family: var(--titulo);
     font-weight: 700;
-    font-size: clamp(22px, 2.2vw, 28px);
+    font-size: clamp(20px, 2vw, 26px);
     font-stretch: 86%;
     line-height: 1.25;
     letter-spacing: -0.015em;
@@ -733,97 +771,160 @@ main { max-width: var(--largura); margin: 0 auto; padding: 0 24px; }
 }
 .comunica-resultado.vis { opacity: 1; transform: none; }
 
-.comunica-janela {
+/* as telas de exemplo, uma por cima da outra */
+.comunica-telas {
+    position: relative;
+    height: min(560px, calc(100vh - var(--topo-h, 62px) - 90px));
+}
+.ctela {
+    position: absolute;
+    inset: 0;
     display: flex;
     flex-direction: column;
-    height: min(640px, calc(100vh - var(--topo-h, 62px) - 70px));
     background: #101010;
     border: 1px solid var(--linha);
     border-radius: 26px;
     overflow: hidden;
     box-shadow: 0 50px 100px -50px rgba(0, 0, 0, 0.9);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(40px) scale(.96) rotate(1.5deg);
+    transition: opacity .45s, transform .7s var(--mola), visibility 0s .45s;
 }
-.comunica:not(.comunica-presa) .comunica-janela { height: auto; }
-.comunica-topo {
+.ctela.atual { opacity: 1; visibility: visible; transform: none; transition: opacity .45s, transform .7s var(--mola), visibility 0s; }
+.ctela.saiu { transform: translateY(-40px) scale(.96) rotate(-1.5deg); }
+
+.ctela-topo {
     display: flex;
     align-items: center;
     gap: 12px;
-    padding: 14px 18px;
+    padding: 16px 20px;
     border-bottom: 1px solid var(--linha);
 }
-.comunica-topo .cel-avatar { background: var(--grafite-2); color: var(--branco); }
-.comunica-topo strong { display: block; font: 700 15px var(--titulo); }
-.comunica-topo small { font-size: 12.5px; color: var(--texto-3); }
+.ctela-avatar {
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: var(--grafite-2);
+    font: 700 14px var(--titulo);
+}
+.ctela-topo strong { display: block; font: 700 16px var(--titulo); }
+.ctela-topo small { font-size: 13px; color: var(--texto-3); }
 
-.comunica-conversa {
+.ctela-conversa {
     flex: 1;
     display: flex;
     flex-direction: column;
-    justify-content: flex-end;
-    gap: 10px;
+    justify-content: center;
+    gap: 12px;
     margin: 0;
-    padding: 18px 16px 22px;
+    padding: 22px 20px 30px;
     list-style: none;
-    overflow: hidden;
-    -webkit-mask-image: linear-gradient(transparent, #000 14%);
-    mask-image: linear-gradient(transparent, #000 14%);
 }
-.comunica:not(.comunica-presa) .comunica-conversa { -webkit-mask-image: none; mask-image: none; }
 .cm {
     position: relative;
     flex: none;
     max-width: 84%;
-    padding: 10px 14px;
-    border-radius: 18px;
-    font-size: 14.5px;
+    padding: 12px 16px;
+    border-radius: 20px;
+    font-size: 17px;
     line-height: 1.45;
 }
+.cm i { display: block; margin-bottom: 2px; font: 600 12px var(--mono); font-style: normal; color: var(--rosa); }
 .cm-cliente { align-self: flex-start; background: var(--grafite-2); color: var(--branco); border-bottom-left-radius: 6px; }
 .cm-eu { align-self: flex-end; background: var(--branco); color: var(--preto); border-bottom-right-radius: 6px; }
-.cm-eu b { font-weight: 700; }
 /* a atitude por trás de cada resposta, em rosa embaixo do balão */
-.cm-eu[data-atitude] { margin-bottom: 18px; }
+.cm-eu[data-atitude] { margin-bottom: 20px; }
 .cm-eu[data-atitude]::after {
     content: attr(data-atitude);
     position: absolute;
     right: 4px;
-    top: calc(100% + 5px);
+    top: calc(100% + 6px);
     white-space: nowrap;
-    font: 500 11.5px var(--mono);
+    font: 500 12.5px var(--mono);
     color: var(--rosa);
 }
-.cm-pausa {
-    flex: none;
-    align-self: center;
-    padding: 4px 12px;
-    border: 1px solid var(--linha);
-    border-radius: 999px;
-    font: 500 11.5px var(--mono);
-    color: var(--texto-3);
-}
-.cm-digitando { display: flex; gap: 4px; padding: 14px; }
-.cm-digitando i {
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: var(--texto-3);
-    animation: pontinho 1s infinite;
-}
-.cm-digitando i:nth-child(2) { animation-delay: .15s; }
-.cm-digitando i:nth-child(3) { animation-delay: .3s; }
 
-/* computador: a mensagem só existe quando chega */
-.comunica-presa .cm:not(.vis):not(.cm-digitando),
-.comunica-presa .cm-pausa:not(.vis) { display: none; }
-.comunica-presa .vis { animation: msg-entra .45s var(--mola) both; }
-/* celular: aparece quando entra na tela */
-.comunica:not(.comunica-presa) .cm,
-.comunica:not(.comunica-presa) .cm-pausa { transition: opacity .5s, transform .6s var(--mola); }
-.comunica:not(.comunica-presa) .cm:not(.vis),
-.comunica:not(.comunica-presa) .cm-pausa:not(.vis) { opacity: 0; transform: translateY(14px); }
+/* documentação: uma folha clara */
+.ctela-doc { background: var(--papel); color: var(--tinta); border-color: #e5e5e5; }
+.doc-topo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 18px 24px;
+    border-bottom: 1px solid #e5e5e5;
+}
+.doc-icone {
+    width: 26px;
+    height: 32px;
+    border-radius: 4px;
+    border: 2px solid var(--tinta);
+    background: linear-gradient(var(--tinta), var(--tinta)) 5px 8px / 12px 2px no-repeat,
+                linear-gradient(var(--tinta), var(--tinta)) 5px 14px / 12px 2px no-repeat,
+                linear-gradient(var(--tinta), var(--tinta)) 5px 20px / 8px 2px no-repeat;
+}
+.doc-topo strong { font: 700 18px var(--titulo); }
+.doc-topo small { margin-left: auto; font: 500 12.5px var(--mono); color: var(--tinta-2); }
+.doc-corpo { flex: 1; display: flex; flex-direction: column; justify-content: center; padding: 18px 28px 26px; }
+.doc-corpo h4 { margin: 0 0 10px; font: 800 22px var(--titulo); letter-spacing: -0.02em; }
+.doc-corpo h4 + ul { margin-bottom: 22px; }
+.doc-corpo ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; }
+.doc-corpo li { position: relative; padding-left: 22px; font-size: 17px; }
+.doc-corpo li::before { content: ""; position: absolute; left: 2px; top: .55em; width: 8px; height: 8px; border-radius: 2px; background: var(--tinta); }
+.doc-linha { margin: 0 0 8px; display: flex; gap: 12px; align-items: baseline; font-size: 17px; }
+.doc-linha b {
+    flex: none;
+    width: 92px;
+    padding: 3px 0;
+    border-radius: 6px;
+    background: var(--tinta);
+    color: var(--papel);
+    text-align: center;
+    font: 600 12.5px var(--mono);
+}
+.doc-linha + .doc-linha b { background: var(--rosa); color: var(--tinta); }
+.doc-carimbo {
+    align-self: flex-end;
+    margin: 16px 0 0;
+    padding: 7px 14px;
+    border: 2px solid var(--tinta);
+    border-radius: 8px;
+    font: 600 13px var(--mono);
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    transform: rotate(-4deg);
+}
+
+/* itens que entram conforme a rolagem (no computador) */
+.comunica-presa .ctela [data-em] {
+    opacity: 0;
+    transform: translateY(14px);
+    transition: opacity .35s, transform .55s var(--mola);
+}
+.comunica-presa .ctela .doc-carimbo[data-em] { transform: rotate(-4deg) scale(1.4); }
+.comunica-presa .ctela [data-em].on { opacity: 1; transform: none; }
+.comunica-presa .ctela .doc-carimbo[data-em].on { transform: rotate(-4deg); }
 
 @media (max-width: 899px) {
-    .comunica-palco { grid-template-columns: 1fr; gap: 36px; }
+    .comunica-palco { grid-template-columns: 1fr; gap: 0; }
+    /* abas, exemplo e só então a frase de resultado */
+    .comunica-texto { display: contents; }
+    .comunica-telas { order: 2; margin-top: 22px; }
+    .comunica-resultado { order: 3; }
+    .doc-topo small { display: none; }
+    .comunica-intro { font-size: 16px; }
+    .frentes { gap: 2px; }
+    .frente strong { font-size: 24px; }
+    .frente small { font-size: 15.5px; }
+    .comunica-telas { height: 470px; }
+    .cm { font-size: 15px; padding: 10px 14px; }
+    .cm-eu[data-atitude]::after { font-size: 11px; }
+    .doc-corpo { padding: 14px 20px 20px; }
+    .doc-corpo h4 { font-size: 19px; }
+    .doc-corpo li, .doc-linha { font-size: 15px; }
+    .doc-linha b { width: 78px; font-size: 11.5px; }
 }
 
 /* ---------- transição: cortina puxada pelo Bit ---------- */

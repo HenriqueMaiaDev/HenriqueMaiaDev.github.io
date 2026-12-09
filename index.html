@@ -450,39 +450,90 @@
     </section>
 
     <!-- ===================== COMUNICAÇÃO ===================== -->
-    <section id="comunicacao" class="comunica" data-robo-fala="Ele explica tudo assim.">
+    <section id="comunicacao" class="comunica" data-robo-fala="Ele explica tudo assim." aria-labelledby="comunica-titulo">
         <div class="comunica-palco">
             <div class="comunica-texto">
-                <h2>Antes do código, a conversa</h2>
-                <p class="secao-texto">
-                    Venho treinando minha comunicação porque, em chatbot, ela pesa tanto quanto o código. É ela que me
-                    faz entender o que o cliente precisa, explicar o que dá para fazer e manter todo mundo sabendo em que pé está.
-                </p>
-                <p class="comunica-aviso">Uma conversa de exemplo, do jeito que eu trabalho.</p>
+                <h2 id="comunica-titulo">Antes do código, a conversa</h2>
+                <p class="comunica-intro">Em chatbot, comunicação pesa tanto quanto código. Venho treinando a minha em três frentes:</p>
+
+                <ol class="frentes" id="frentes">
+                    <li class="frente">
+                        <button type="button" data-frente="0" aria-pressed="true">
+                            <span class="frente-num">01</span>
+                            <strong>Com o cliente</strong>
+                            <small>Pergunto antes de supor e explico sem jargão.</small>
+                        </button>
+                    </li>
+                    <li class="frente">
+                        <button type="button" data-frente="1" aria-pressed="false">
+                            <span class="frente-num">02</span>
+                            <strong>Na documentação</strong>
+                            <small>Escrevo para quem chega depois entender sem precisar me chamar.</small>
+                        </button>
+                    </li>
+                    <li class="frente">
+                        <button type="button" data-frente="2" aria-pressed="false">
+                            <span class="frente-num">03</span>
+                            <strong>Com o time</strong>
+                            <small>Aviso antes de virar problema e combino quem faz o quê.</small>
+                        </button>
+                    </li>
+                </ol>
+
                 <p class="comunica-resultado" id="comunica-resultado">
                     Boa comunicação vira bom resultado: menos retrabalho, prazo cumprido e cliente tranquilo.
                 </p>
             </div>
 
-            <div class="comunica-janela">
-                <div class="comunica-topo">
-                    <span class="cel-avatar">FB</span>
-                    <div>
-                        <strong>Fornada Bolos Caseiros</strong>
-                        <small>conversa com a cliente</small>
+            <div class="comunica-telas" id="comunica-telas">
+                <!-- 01: cliente -->
+                <div class="ctela atual" data-tela="0" role="group" aria-label="Exemplo: conversa com uma cliente">
+                    <div class="ctela-topo">
+                        <span class="ctela-avatar">FB</span>
+                        <div><strong>Fornada Bolos Caseiros</strong><small>conversa com a cliente</small></div>
+                    </div>
+                    <ol class="ctela-conversa">
+                        <li class="cm cm-cliente" data-em="0">Quero um bot pra vender mais bolo.</li>
+                        <li class="cm cm-eu" data-em=".2" data-atitude="pergunto antes de supor">Bora! O que mais te perguntam hoje?</li>
+                        <li class="cm cm-cliente" data-em=".4">Sabor, preço e entrega.</li>
+                        <li class="cm cm-eu" data-em=".6" data-atitude="explico sem jargão">Então o bot começa por aí. O que fugir disso vai direto pra você.</li>
+                    </ol>
+                </div>
+
+                <!-- 02: documentação -->
+                <div class="ctela ctela-doc" data-tela="1" role="group" aria-label="Exemplo: documentação de um bot">
+                    <div class="doc-topo">
+                        <span class="doc-icone" aria-hidden="true"></span>
+                        <strong>Bot da Fornada</strong>
+                        <small>documentação</small>
+                    </div>
+                    <div class="doc-corpo">
+                        <h4 data-em="0">O que o bot faz</h4>
+                        <ul>
+                            <li data-em=".1">Mostra os sabores com o preço</li>
+                            <li data-em=".18">Acompanha a encomenda pelo CPF</li>
+                            <li data-em=".26">Chama a equipe se não entender duas vezes</li>
+                        </ul>
+                        <h4 data-em=".38">Como está</h4>
+                        <p class="doc-linha" data-em=".46"><b>Status</b>No ar desde 02/12.</p>
+                        <p class="doc-linha" data-em=".54"><b>Pendente</b>Texto da entrega de sábado.</p>
+                        <p class="doc-carimbo" data-em=".7">uma página, sem enrolação</p>
                     </div>
                 </div>
-                <ol class="comunica-conversa" id="comunica-conversa" aria-label="Conversa de exemplo com uma cliente">
-                    <li class="cm cm-cliente">Oi, Henrique! Quero um bot pra vender mais bolo pelo WhatsApp.</li>
-                    <li class="cm cm-eu" data-atitude="pergunto antes de supor">Bora! Antes de montar, me conta: hoje, o que mais perguntam por lá?</li>
-                    <li class="cm cm-cliente">Sabor, preço e se dá pra entregar no sábado. Respondo tudo na mão.</li>
-                    <li class="cm cm-eu" data-atitude="explico sem jargão">Então o bot começa por aí: mostra os três sabores com o preço e já marca a entrega. O que fugir disso vai direto pra você.</li>
-                    <li class="cm cm-eu" data-atitude="combino por escrito">Vou te mandar um resumo do que a gente combinou, pra ninguém ficar com dúvida.</li>
-                    <li class="cm-pausa">dois dias depois</li>
-                    <li class="cm cm-eu" data-atitude="aviso o andamento sem precisar cobrar"><b>Status:</b> sabores e encomenda prontos no teste.<br><b>Pendente:</b> texto da entrega de sábado. Te mando até amanhã.</li>
-                    <li class="cm cm-cliente">Testei aqui. Ficou do jeito que eu imaginei!</li>
-                    <li class="cm cm-eu" data-atitude="mostro o resultado">No ar. Toda segunda te mando quantas encomendas vieram pelo bot.</li>
-                </ol>
+
+                <!-- 03: time -->
+                <div class="ctela" data-tela="2" role="group" aria-label="Exemplo: conversa com um colega do time">
+                    <div class="ctela-topo">
+                        <span class="ctela-avatar">#</span>
+                        <div><strong>time-bots</strong><small>conversa com o time</small></div>
+                    </div>
+                    <ol class="ctela-conversa">
+                        <li class="cm cm-cliente" data-em="0"><i>Lu</i>A API de encomendas caiu?</li>
+                        <li class="cm cm-eu" data-em=".2" data-atitude="aviso já com o plano">Caiu às 14h. O bot já avisa o cliente e passa pra equipe. Abri o chamado.</li>
+                        <li class="cm cm-cliente" data-em=".42"><i>Lu</i>Show, eu acompanho o chamado.</li>
+                        <li class="cm cm-eu" data-em=".6" data-atitude="combino quem faz o quê">Fechado. Quando voltar, eu testo e te aviso aqui.</li>
+                    </ol>
+                </div>
             </div>
         </div>
     </section>
