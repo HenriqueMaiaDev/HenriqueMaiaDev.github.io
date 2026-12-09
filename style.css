@@ -869,8 +869,8 @@ main { max-width: var(--largura); margin: 0 auto; padding: 0 24px; }
 .doc-topo strong { font: 700 18px var(--titulo); }
 .doc-topo small { margin-left: auto; font: 500 12.5px var(--mono); color: var(--tinta-2); }
 .doc-corpo { flex: 1; display: flex; flex-direction: column; justify-content: center; padding: 18px 28px 26px; }
-.doc-corpo h4 { margin: 0 0 10px; font: 800 22px var(--titulo); letter-spacing: -0.02em; }
-.doc-corpo h4 + ul { margin-bottom: 22px; }
+.doc-corpo h3 { margin: 0 0 10px; font: 800 22px var(--titulo); letter-spacing: -0.02em; }
+.doc-corpo h3 + ul { margin-bottom: 22px; }
 .doc-corpo ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; }
 .doc-corpo li { position: relative; padding-left: 22px; font-size: 17px; }
 .doc-corpo li::before { content: ""; position: absolute; left: 2px; top: .55em; width: 8px; height: 8px; border-radius: 2px; background: var(--tinta); }
@@ -923,7 +923,7 @@ main { max-width: var(--largura); margin: 0 auto; padding: 0 24px; }
     .cm { font-size: 15px; padding: 10px 14px; }
     .cm-eu[data-atitude]::after { font-size: 11px; }
     .doc-corpo { padding: 14px 20px 20px; }
-    .doc-corpo h4 { font-size: 19px; }
+    .doc-corpo h3 { font-size: 19px; }
     .doc-corpo li, .doc-linha { font-size: 15px; }
     .doc-linha b { width: 78px; font-size: 11.5px; }
 }
@@ -2460,3 +2460,20 @@ html.lenis, html.lenis body { height: auto; }
 }
 .cursor-anel.em-texto { opacity: 0; }
 .cursor-anel.apertado { width: 24px; height: 24px; margin: -12px 0 0 -12px; }
+
+/* link para pular direto ao conteúdo (aparece só no foco do teclado) */
+.pular {
+    position: fixed;
+    left: 16px;
+    top: 12px;
+    z-index: 70;
+    padding: 10px 18px;
+    border-radius: 999px;
+    background: var(--branco);
+    color: var(--preto);
+    font: 600 14px var(--sans);
+    text-decoration: none;
+    transform: translateY(-160%);
+    transition: transform .25s var(--mola);
+}
+.pular:focus { transform: none; outline: 3px solid var(--rosa); outline-offset: 3px; }
