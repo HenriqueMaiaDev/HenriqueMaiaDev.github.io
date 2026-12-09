@@ -2421,3 +2421,42 @@ html.lenis, html.lenis body { height: auto; }
     .palavra, .hero .rotulo, .hero-texto, .hero-acoes, .p-linha { opacity: 1 !important; transform: none !important; }
     .nebulosa, .estrelas { transform: none !important; }
 }
+
+/* =========================================================
+   CURSOR (js/cursor.js): anel que segue o mouse
+   ========================================================= */
+.cursor-anel {
+    position: fixed;
+    left: 0;
+    top: 0;
+    z-index: 60;
+    width: 34px;
+    height: 34px;
+    margin: -17px 0 0 -17px;
+    border: 1.5px solid #ffffff;
+    border-radius: 50%;
+    pointer-events: none;
+    mix-blend-mode: difference;
+    opacity: 0;
+    transition: opacity .25s, width .3s var(--mola), height .3s var(--mola), margin .3s var(--mola),
+        background-color .25s, border-color .25s;
+}
+.cursor-anel.visivel { opacity: 0.85; }
+.cursor-anel.clicavel {
+    width: 54px;
+    height: 54px;
+    margin: -27px 0 0 -27px;
+    background: rgba(255, 255, 255, 0.12);
+}
+/* sobre o Bit o anel fica rosa (sem inverter a cor) */
+.cursor-anel.no-bit {
+    width: 62px;
+    height: 62px;
+    margin: -31px 0 0 -31px;
+    border: 2.5px solid var(--rosa);
+    background: rgba(255, 143, 166, 0.14);
+    box-shadow: 0 0 18px rgba(255, 143, 166, 0.45);
+    mix-blend-mode: normal;
+}
+.cursor-anel.em-texto { opacity: 0; }
+.cursor-anel.apertado { width: 24px; height: 24px; margin: -12px 0 0 -12px; }
