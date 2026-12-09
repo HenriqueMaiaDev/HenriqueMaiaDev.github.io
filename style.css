@@ -1507,6 +1507,7 @@ input:focus-visible {
     background: var(--grafite-2);
 }
 .bit-avatar svg { width: 30px; height: auto; }
+.bit-avatar img { display: block; width: 40px; height: 40px; }
 .bit-nome strong {
     display: flex;
     align-items: center;

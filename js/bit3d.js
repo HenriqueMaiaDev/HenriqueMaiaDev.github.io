@@ -725,5 +725,54 @@ function montar(THREE) {
         return url;
     }
 
+    // retrato da cabeça, de frente e sorrindo, para o avatar dos chats
+    function retrato() {
+        const salvo = {
+            bit: bit.rotation.clone(),
+            bitPos: bit.position.clone(),
+            cabeca: cabeca.rotation.clone(),
+            cabecaY: cabeca.position.y,
+            aneis: aneis.visible
+        };
+        bit.rotation.set(0, 0, 0);
+        bit.position.set(0, 0, 0);
+        cabeca.rotation.set(0, 0, 0);
+        cabeca.position.y = 0.03;
+        aneis.visible = false;
+        desenharRosto({ modo: "normal", ox: 0, oy: 0, piscar: 1, giro: 0, boca: "sorriso", bocaY: 1 });
+        renderer.setPixelRatio(3);
+        renderer.setSize(LARGURA, ALTURA, false);
+        renderer.render(cena, camera);
+
+        // recorte quadrado em volta da cabeça (px de CSS do canvas, vezes 3)
+        const lado = 132;
+        const c = document.createElement("canvas");
+        c.width = c.height = lado;
+        c.getContext("2d").drawImage(canvas, (220 - 78) * 3, (184 - 78) * 3, 156 * 3, 156 * 3, 0, 0, lado, lado);
+        const url = c.toDataURL("image/png");
+
+        bit.rotation.copy(salvo.bit);
+        bit.position.copy(salvo.bitPos);
+        cabeca.rotation.copy(salvo.cabeca);
+        cabeca.position.y = salvo.cabecaY;
+        aneis.visible = salvo.aneis;
+        assinatura = "";
+        pixelAtual = 0;
+        return url;
+    }
+
+    try {
+        const url = retrato();
+        document.querySelectorAll(".bit-avatar").forEach(function (av) {
+            const img = document.createElement("img");
+            img.src = url;
+            img.alt = "";
+            img.width = 40;
+            img.height = 40;
+            av.replaceChildren(img);
+            av.classList.add("bit-avatar-3d");
+        });
+    } catch (e) { /* fica o avatar em SVG */ }
+
     window.Bit3D = { ativo: true, girar: girar, dancar: dancar, foto: foto };
 }
