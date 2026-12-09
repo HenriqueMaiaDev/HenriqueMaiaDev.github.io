@@ -150,6 +150,54 @@
     </form>
 </section>
 
+<!-- ===================== PEDIDO PELO WHATSAPP ===================== -->
+<div class="pedido" id="pedido" hidden>
+    <div class="pedido-fundo" data-pedido-fechar></div>
+    <section class="pedido-caixa" role="dialog" aria-modal="true" aria-labelledby="pedido-titulo">
+        <div class="pedido-chat">
+            <header class="bit-topo">
+                <div class="bit-avatar" aria-hidden="true">
+                    <svg viewBox="0 0 40 32" width="40" height="32">
+                        <rect x="2" y="2" width="36" height="28" rx="11" fill="#f2f2f2"/>
+                        <rect x="7" y="7" width="26" height="18" rx="8" fill="#0a0a0a"/>
+                        <rect x="12.5" y="11" width="4" height="7" rx="2" fill="#ff8fa6"/>
+                        <rect x="23.5" y="11" width="4" height="7" rx="2" fill="#ff8fa6"/>
+                    </svg>
+                </div>
+                <div class="bit-nome">
+                    <strong id="pedido-titulo">Bit</strong>
+                    <small id="pedido-status">monta seu pedido para o Henrique</small>
+                </div>
+                <button class="bit-fechar pedido-recomecar" id="pedido-recomecar" type="button" aria-label="Recomeçar o pedido" title="Recomeçar">↺</button>
+                <button class="bit-fechar" type="button" aria-label="Fechar" data-pedido-fechar>✕</button>
+            </header>
+            <div class="bit-conversa pedido-conversa" id="pedido-conversa" aria-live="polite"></div>
+            <div class="pedido-opcoes" id="pedido-opcoes"></div>
+            <form class="bit-entrada" id="pedido-form" autocomplete="off">
+                <input id="pedido-input" type="text" maxlength="160" placeholder="Escolha uma opção acima" aria-label="Sua resposta" disabled>
+                <button type="submit" aria-label="Enviar">➤</button>
+            </form>
+        </div>
+
+        <aside class="pedido-ficha" aria-label="Resumo do pedido">
+            <div class="comanda">
+                <p class="comanda-topo"><span>Pedido</span><b id="pedido-num">0000</b></p>
+                <dl class="comanda-campos" id="pedido-campos">
+                    <div data-campo="quer"><dt>Precisa de</dt><dd></dd></div>
+                    <div data-campo="tipo"><dt>Tipo</dt><dd></dd></div>
+                    <div data-campo="ideia"><dt>A ideia</dt><dd></dd></div>
+                    <div data-campo="empresa"><dt>Empresa</dt><dd></dd></div>
+                    <div data-campo="nome"><dt>Nome</dt><dd></dd></div>
+                    <div data-campo="prazo"><dt>Prazo</dt><dd></dd></div>
+                </dl>
+                <p class="comanda-carimbo" id="pedido-carimbo">pronto</p>
+            </div>
+            <a class="botao botao-cheio pedido-enviar" id="pedido-enviar" href="#" target="_blank" rel="noopener" aria-disabled="true" tabindex="-1">Enviar no WhatsApp</a>
+            <p class="pedido-nota">Abre o seu WhatsApp com a mensagem escrita. Nada sai daqui antes de você tocar em enviar.</p>
+        </aside>
+    </section>
+</div>
+
 <header class="topo">
     <a class="marca" href="#inicio">henrique<span>.</span>maia</a>
     <nav>
@@ -179,7 +227,7 @@
             <p class="hero-texto">Desenvolvedor de chatbots na <strong>plataforma Blip</strong>. Faço bots de atendimento e de vendas para o WhatsApp.</p>
             <div class="hero-acoes">
                 <a class="botao botao-cheio" href="#demos">Testar uma demo</a>
-                <a class="botao" href="https://www.linkedin.com/in/henriquemaiadev/" target="_blank" rel="noopener">Falar comigo</a>
+                <button class="botao" type="button" data-pedido>Falar comigo</button>
             </div>
         </div>
         <a class="rolar-dica" href="#manifesto" aria-label="Descer para o conteúdo"></a>
@@ -548,7 +596,7 @@
                     de um site, me chama. Esses dois eu fiz:
                 </p>
             </div>
-            <a class="botao botao-escuro" href="https://www.linkedin.com/in/henriquemaiadev/" target="_blank" rel="noopener">Pedir um site</a>
+            <button class="botao botao-escuro" type="button" data-pedido="site">Pedir um site</button>
         </div>
         <div class="projetos">
             <a class="projeto inclina" href="https://henriquemaiadev.github.io/DrinkeirasWeb/" target="_blank" rel="noopener">
@@ -583,11 +631,14 @@
     </section>
 
     <!-- ===================== CONTATO ===================== -->
-    <section id="contato" class="secao contato" data-robo-fala="Chama ele no LinkedIn!">
+    <section id="contato" class="secao contato" data-robo-fala="Me chama que eu monto o pedido!">
         <div data-camada>
             <h2>Vamos conversar?</h2>
-            <p class="secao-texto">Um bot para o seu atendimento ou um site para a sua empresa. O jeito mais rápido de falar comigo é pelo LinkedIn.</p>
-            <a class="botao botao-cheio" href="https://www.linkedin.com/in/henriquemaiadev/" target="_blank" rel="noopener">Abrir meu LinkedIn</a>
+            <p class="secao-texto">Um bot para o seu atendimento ou um site para a sua empresa. Me chama no WhatsApp: o Bit monta o pedido com você em um minuto.</p>
+            <div class="contato-acoes">
+                <button class="botao botao-cheio" type="button" data-pedido>Chamar no WhatsApp</button>
+                <a class="botao" href="https://www.linkedin.com/in/henriquemaiadev/" target="_blank" rel="noopener">LinkedIn</a>
+            </div>
         </div>
     </section>
 
@@ -611,5 +662,6 @@
 <script src="js/narrativa.js"></script>
 <script src="js/comunicacao.js"></script>
 <script src="js/som.js"></script>
+<script src="js/pedido.js"></script>
 </body>
 </html>

@@ -1,7 +1,7 @@
 // =========================================================
 // Conversa com o Bit
 // Respostas por regras (palavras-chave, sem acento), sem servidor.
-// Só fala do que está no site; o resto manda para o LinkedIn.
+// Só fala do que está no site; contato vai para o pedido no WhatsApp.
 // Pode guiar: fecha o chat e o robô voa na frente até a seção.
 // =========================================================
 (function () {
@@ -44,6 +44,7 @@
     // ---------- ações que aparecem embaixo de uma resposta ----------
     function guia(rotulo, id, chegada) { return { tipo: "guia", rotulo: rotulo, id: id, chegada: chegada }; }
     const LINK_LINKEDIN = { tipo: "link", rotulo: "Abrir o LinkedIn", href: LINKEDIN };
+    function pedido(rotulo, preset) { return { tipo: "pedido", rotulo: rotulo, preset: preset || null }; }
 
     const SUGESTOES_PADRAO = ["O que ele faz?", "Ver uma demo", "Ele faz sites?", "Contato"];
 
@@ -71,13 +72,13 @@
         {
             chaves: ["experiencia", "anos", "quanto tempo", "preco", "valor", "quanto custa", "custa", "cobra", "orcamento", "salario"],
             resposta: function () {
-                return { textos: ["Isso ele te conta melhor numa conversa. Chama ele no LinkedIn!"], acoes: [LINK_LINKEDIN] };
+                return { textos: ["Isso ele te conta melhor numa conversa. Eu monto o pedido e você manda pra ele no WhatsApp."], acoes: [pedido("Montar pedido"), LINK_LINKEDIN] };
             }
         },
         {
-            chaves: ["contato", "linkedin", "falar com ele", "falar com o henrique", "conversar com ele", "email", "e mail", "telefone", "contrat", "vaga", "freela", "proposta"],
+            chaves: ["contato", "linkedin", "whats", "zap", "falar com ele", "falar com o henrique", "conversar com ele", "email", "e mail", "telefone", "contrat", "vaga", "freela", "proposta"],
             resposta: function () {
-                return { textos: ["O melhor caminho é o LinkedIn dele. Ele responde por lá!"], acoes: [LINK_LINKEDIN] };
+                return { textos: ["Pelo WhatsApp! Eu monto o pedido com você e ele recebe tudo escrito. Se preferir, tem o LinkedIn também."], acoes: [pedido("Chamar no WhatsApp"), LINK_LINKEDIN] };
             }
         },
         {
@@ -146,9 +147,9 @@
                 return {
                     textos: [
                         "Faz sim! Ele faz sites para empresas: apresentação, cardápio, agendamento, contato direto no WhatsApp.",
-                        "Esse site aqui é dele, e tem mais dois na parte de projetos. Se você precisa de um, é só chamar no LinkedIn."
+                        "Esse site aqui é dele, e tem mais dois na parte de projetos. Se você precisa de um, eu monto o pedido agora."
                     ],
-                    acoes: [guia("Ver projetos", "projetos", "Olha esses dois!"), LINK_LINKEDIN]
+                    acoes: [pedido("Pedir um site", "site"), guia("Ver projetos", "projetos", "Olha esses dois!")]
                 };
             }
         },
@@ -285,6 +286,10 @@
                 el = document.createElement("button");
                 el.type = "button";
                 el.addEventListener("click", function () {
+                    if (a.tipo === "pedido") {
+                        if (window.Pedido) window.Pedido.abrir(a.preset);
+                        return;
+                    }
                     if (robo()) robo().guiar(a.id, a.chegada);
                 });
             }

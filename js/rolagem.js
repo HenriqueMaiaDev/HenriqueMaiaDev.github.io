@@ -61,6 +61,15 @@
         }
     }
 
+    // janela por cima (pedido): a página para de rolar por trás
+    window.travarRolagem = function (travar) {
+        if (lenis) {
+            if (travar) lenis.stop();
+            else lenis.start();
+        }
+        raiz.classList.toggle("rolagem-travada", !!travar);
+    };
+
     window.rolarPara = function (destino) {
         const y = typeof destino === "number" ? destino : topoNaPagina(destino) - ALTURA_TOPO;
         if (lenis) {
