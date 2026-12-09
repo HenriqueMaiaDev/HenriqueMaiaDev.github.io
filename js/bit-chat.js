@@ -46,14 +46,38 @@
     const LINK_LINKEDIN = { tipo: "link", rotulo: "Abrir o LinkedIn", href: LINKEDIN };
     function pedido(rotulo, preset) { return { tipo: "pedido", rotulo: rotulo, preset: preset || null }; }
 
-    const SUGESTOES_PADRAO = ["O que ele faz?", "Ver uma demo", "Ele faz sites?", "Contato"];
+    const SUGESTOES_PADRAO = ["O que ele faz?", "Ver uma demo", "Ele faz sites?", "Contato", "Faz um truque"];
 
     const INTENCOES = [
         {
             chaves: ["quem e voce", "quem e vc", "seu nome", "bit$", "robo", "voce e$", "vc e$", "como voce funciona"],
             resposta: function () {
+                const feito = window.Bit3D
+                    ? "Eu sou o Bit! O Henrique me fez em 3D, com Three.js e JavaScript, direto no navegador."
+                    : "Eu sou o Bit! O Henrique me fez com SVG e JavaScript, direto no navegador.";
                 return {
-                    textos: ["Eu sou o Bit! O Henrique me fez com SVG e JavaScript puro, sem biblioteca nenhuma.", "Pode me arrastar e me jogar pela tela. Eu volto."]
+                    textos: [feito, "Pode me arrastar e me jogar pela tela. Eu volto. E se pedir, eu danço."],
+                    sugestoes: ["Dança!", "Faz uma pirueta", "O que ele faz?"]
+                };
+            }
+        },
+        {
+            chaves: ["danca", "dancar", "dance", "requebra", "truque", "gira$", "girar", "pirueta", "cambalhota", "faz algo", "faz alguma coisa", "dorme", "dormir", "soneca", "cochila"],
+            resposta: function (texto) {
+                function tem(lista) { return lista.some(function (c) { return casa(texto, c); }); }
+                const truque = tem(["dorme", "dormir", "soneca", "cochila"]) ? "soneca"
+                    : tem(["gira$", "girar", "pirueta", "cambalhota"]) ? "pirueta"
+                    : tem(["danca", "dancar", "dance", "requebra"]) ? "danca"
+                    : sortear(["danca", "pirueta"]);
+                const falas = {
+                    danca: sortear(["Solta o som!", "Olha o passinho!", "Modo festa!"]),
+                    pirueta: sortear(["Segura essa!", "Olha essa!", "Lá vai!"]),
+                    soneca: "Só cinco minutinhos..."
+                };
+                return {
+                    textos: [falas[truque]],
+                    truque: truque,
+                    sugestoes: truque === "danca" ? ["Faz uma pirueta", "O que ele faz?", "Contato"] : ["Dança!", "O que ele faz?", "Contato"]
                 };
             }
         },
@@ -238,7 +262,7 @@
                 melhor = intencao;
             }
         });
-        if (melhor) return melhor.resposta();
+        if (melhor) return melhor.resposta(texto);
 
         return {
             textos: ["Hmm, essa eu não sei responder.", "Mas posso te contar o que ele faz, te levar até uma demo ou passar o contato."],
@@ -313,6 +337,22 @@
         });
     }
 
+    // truques: com o 3D ele dança de verdade; sem, comemora
+    function fazerTruque(nome) {
+        const r = robo();
+        if (!r) return;
+        if (nome === "soneca") {
+            r.emocao("dormindo", 2600);
+        } else if (nome === "danca" && window.Bit3D) {
+            window.Bit3D.dancar(3400);
+            r.emocao("feliz", 3400);
+            if (window.Som) window.Som.tocar("festa");
+        } else {
+            r.comemorar();
+        }
+    }
+    window.BitTruque = fazerTruque;
+
     // escreve as falas do Bit uma de cada vez, com "digitando" antes
     let fila = Promise.resolve();
 
@@ -326,6 +366,7 @@
                         mostrarAcoes(r.acoes);
                         mostrarSugestoes(r.sugestoes);
                         if (r.emocao && robo()) robo().emocao(r.emocao, 1200);
+                        if (r.truque) fazerTruque(r.truque);
                         if (r.guiarJa && robo()) {
                             const d = r.guiarJa;
                             setTimeout(function () { robo().guiar(d.id, d.chegada); }, 650);

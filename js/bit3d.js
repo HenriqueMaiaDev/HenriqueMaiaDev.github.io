@@ -262,6 +262,10 @@ function montar(THREE) {
     brilhoPeito.position.set(0, -0.35, 0.42);
     bit.add(brilhoPeito);
 
+    // costas: uma placa de metal com uma luz rosa pequena
+    bit.add(malha(bloco(0.44, 0.34, 0.08, 0.09, 0.025), metal, 0, -0.36, -0.345));
+    bit.add(malha(new THREE.SphereGeometry(0.03, 16, 12), luzAntena, 0.12, -0.27, -0.39));
+
     // propulsor e chama
     bit.add(malha(new THREE.CylinderGeometry(0.165, 0.11, 0.2, 32), metal, 0, -0.79, 0));
     const bocal = malha(new THREE.CircleGeometry(0.088, 28), escuro, 0, -0.892, 0);
@@ -295,6 +299,12 @@ function montar(THREE) {
     bit.add(cabeca);
     cabeca.add(malha(bloco(1.32, 0.96, 0.92, 0.36, 0.14), casco, 0, 0.48, 0));
     cabeca.add(malha(bloco(1.04, 0.6, 0.12, 0.26, 0.04), vidro, 0, 0.48, 0.42));
+    // nuca: três frestas de ventilação (aparecem quando ele gira)
+    const fresta = bloco(0.4, 0.045, 0.05, 0.022, 0.012);
+    const frestaMat = new THREE.MeshStandardMaterial({ color: 0x1c1c1c, roughness: 0.6, metalness: 0.3 });
+    [0.38, 0.48, 0.58].forEach(function (y) {
+        cabeca.add(malha(fresta, frestaMat, 0, y, -0.455));
+    });
     const orelha = bloco(0.16, 0.36, 0.44, 0.08, 0.05);
     cabeca.add(malha(orelha, metal, -0.68, 0.48, 0));
     cabeca.add(malha(orelha, metal, 0.68, 0.48, 0));
@@ -433,6 +443,7 @@ function montar(THREE) {
     function limitar(v, a, b) { return Math.max(a, Math.min(b, v)); }
     function rad(g) { return g * Math.PI / 180; }
     function aproximar(atual, alvo, taxa, dt) { return atual + (alvo - atual) * (1 - Math.exp(-taxa * dt)); }
+    function entreN(a, b, t) { return a + (b - a) * t; }
     function suave(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
 
     // olhar à toa quando ninguém mexe o mouse (no celular, o tempo todo)
@@ -450,6 +461,8 @@ function montar(THREE) {
         vx: 0, vxAntes: 0, xAntes: null
     };
     let pirueta = null;
+    let danca = null;           // { desde, dur }
+    const rodopio = { angulo: 0, vel: 0 };   // quando é jogado com força
     let puloAntes = false;
     let proximaPiscada = 2000;
     let assinatura = "";
@@ -472,6 +485,11 @@ function montar(THREE) {
     function girar(voltas, duracao) {
         if (semMovimento) return;
         pirueta = { desde: performance.now(), dur: duracao, voltas: voltas };
+    }
+
+    function dancar(ms) {
+        if (semMovimento) return;
+        danca = { desde: performance.now(), dur: ms || 3200 };
     }
 
     function quadro(agora) {
@@ -525,6 +543,24 @@ function montar(THREE) {
                 dX = -0.3;
             }
         }
+        // dança: braços alternados no ritmo, corpo balança de um lado para o outro
+        let batida = 0;
+        let forcaDanca = 0;
+        if (danca) {
+            const passou = agora - danca.desde;
+            const p = passou / danca.dur;
+            if (p >= 1) danca = null;
+            else {
+                forcaDanca = Math.min(1, p * 6, (1 - p) * 6);
+                batida = (passou / 1000) * Math.PI * 2 * 1.7;
+                if (!cl.contains("arrastado")) {
+                    e = entreN(e, 95 + 45 * Math.sin(batida), forcaDanca);
+                    d = entreN(d, -(95 + 45 * Math.sin(batida + Math.PI)), forcaDanca);
+                    eX = -0.25 * forcaDanca;
+                    dX = -0.25 * forcaDanca;
+                }
+            }
+        }
         const atraso = limitar(v.vx * 1.1, -28, 28);
         v.e = aproximar(v.e, e + atraso, 9, dt);
         v.d = aproximar(v.d, d + atraso, 9, dt);
@@ -550,6 +586,10 @@ function montar(THREE) {
         if (dormindo) { yaw = 0; pitch = 0.2; inclina = rad(7); baixa = -0.05; }
         if (modo === "tonto") { yaw += Math.sin(t * 9) * 0.3; inclina = Math.sin(t * 7) * 0.12; }
         if (cl.contains("falando")) baixa += Math.abs(Math.sin(t * 19)) * 0.018;
+        if (forcaDanca) {
+            yaw += Math.sin(batida / 2) * 0.45 * forcaDanca;
+            inclina += Math.sin(batida) * 0.12 * forcaDanca;
+        }
         v.yaw = aproximar(v.yaw, yaw, 7, dt);
         v.pitch = aproximar(v.pitch, pitch, 7, dt);
         v.inclina = aproximar(v.inclina, inclina, 4, dt);
@@ -576,8 +616,23 @@ function montar(THREE) {
             if (p >= 1) pirueta = null;
             else volta = suave(p) * Math.PI * 2 * pirueta.voltas;
         }
-        bit.rotation.y = v.corpo + volta;
-        bit.position.z = v.recua;
+        // jogado com força: rodopia e depois volta de frente
+        if (!semMovimento) {
+            if (!cl.contains("arrastado") && Math.abs(v.vx) > 22) rodopio.vel += v.vx * 0.0011 * dt * 60;
+            rodopio.vel = limitar(rodopio.vel * Math.pow(0.95, dt * 60), -0.45, 0.45);
+            rodopio.angulo += rodopio.vel * dt * 60;
+            if (Math.abs(rodopio.vel) < 0.02) {
+                const frente = Math.round(rodopio.angulo / (Math.PI * 2)) * Math.PI * 2;
+                rodopio.angulo = aproximar(rodopio.angulo, frente, 5, dt);
+            }
+        }
+
+        bit.rotation.set(0, v.corpo + volta + rodopio.angulo, -Math.sin(batida / 2) * 0.14 * forcaDanca);
+        bit.position.set(
+            Math.sin(batida / 2) * 0.14 * forcaDanca,
+            Math.abs(Math.sin(batida)) * 0.08 * forcaDanca,
+            v.recua
+        );
 
         // ----- luzes -----
         const pulsoA = 0.5 + 0.5 * Math.cos(t * Math.PI * 2 / 1.6);
@@ -660,5 +715,5 @@ function montar(THREE) {
         if (!robo.classList.contains("chegou")) girar(2, 1400);
     });
 
-    window.Bit3D = { ativo: true, girar: girar };
+    window.Bit3D = { ativo: true, girar: girar, dancar: dancar };
 }
