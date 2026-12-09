@@ -715,5 +715,15 @@ function montar(THREE) {
         if (!robo.classList.contains("chegou")) girar(2, 1400);
     });
 
-    window.Bit3D = { ativo: true, girar: girar, dancar: dancar };
+    // retrato em alta resolução (usado para gerar a imagem de compartilhamento)
+    function foto(escala) {
+        renderer.setPixelRatio(escala || 3);
+        renderer.setSize(LARGURA, ALTURA, false);
+        renderer.render(cena, camera);
+        const url = canvas.toDataURL("image/png");
+        pixelAtual = 0;
+        return url;
+    }
+
+    window.Bit3D = { ativo: true, girar: girar, dancar: dancar, foto: foto };
 }
