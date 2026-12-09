@@ -32,7 +32,7 @@
         { nivel: 0, html: '<span class="p-kw">const</span> <span class="p-nome">henrique</span> ' + p("= {") },
         { nivel: 1, html: chave("cargo") + t("Desenvolvedor de chatbots") + p(",") },
         { nivel: 1, html: chave("plataforma") + t("Blip") + p(",") },
-        { nivel: 1, html: chave("canal") + t("WhatsApp") + p(",") },
+        { nivel: 1, html: chave("canais") + t("WhatsApp e outros") + p(",") },
         {
             grupo: "faz", abre: "{", fecha: "},", resumo: "4 coisas",
             filhos: [

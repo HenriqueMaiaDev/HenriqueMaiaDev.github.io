@@ -94,6 +94,15 @@
             }
         },
         {
+            chaves: ["canais", "canal", "multicanal", "omnichannel", "instagram", "telegram", "messenger", "facebook", "so whats", "so no whats", "so com whats", "so pra whats", "so para whats", "outros apps"],
+            resposta: function () {
+                return {
+                    textos: ["Não é só WhatsApp. O bot é feito na Blip, e a Blip leva a mesma conversa para outros canais também. O WhatsApp é o mais pedido, por isso aparece mais aqui."],
+                    sugestoes: ["O que é Blip?", "Ver uma demo", "Contato"]
+                };
+            }
+        },
+        {
             chaves: ["experiencia", "anos", "quanto tempo", "preco", "valor", "quanto custa", "custa", "cobra", "orcamento", "salario"],
             resposta: function () {
                 return { textos: ["Isso ele te conta melhor numa conversa. Eu monto o pedido e você manda pra ele no WhatsApp."], acoes: [pedido("Montar pedido"), LINK_LINKEDIN] };
@@ -109,7 +118,7 @@
             chaves: ["o que e blip", "que e a blip", "blip"],
             resposta: function () {
                 return {
-                    textos: ["A Blip é uma plataforma brasileira para criar e operar chatbots, principalmente no WhatsApp. É lá que o Henrique monta os fluxos e publica os bots."],
+                    textos: ["A Blip é uma plataforma brasileira para criar e operar chatbots em vários canais, como WhatsApp, Instagram e site. É lá que o Henrique monta os fluxos e publica os bots."],
                     sugestoes: ["O que ele faz?", "Ver uma demo"]
                 };
             }
@@ -189,7 +198,7 @@
         {
             chaves: ["setor", "cliente", "empresa", "area", "segmento", "nicho"],
             resposta: function () {
-                return { textos: ["Já fez bots para varejo, saúde e e-commerce. Quase sempre atendimento no WhatsApp."] };
+                return { textos: ["Já fez bots para varejo, saúde e e-commerce, no WhatsApp e em outros canais."] };
             }
         },
         {
@@ -197,7 +206,7 @@
             resposta: function () {
                 return {
                     textos: [
-                        "Ele desenvolve chatbots na plataforma Blip, quase sempre para WhatsApp.",
+                        "Ele desenvolve chatbots na plataforma Blip, para o WhatsApp e outros canais.",
                         "Monta os fluxos (menus, perguntas, validação e transbordo para atendente), escreve os scripts com as regras de negócio e liga o bot nas APIs de pedido, cadastro e rastreio."
                     ],
                     sugestoes: ["O que é Blip?", "Ver uma demo", "Contato"]
